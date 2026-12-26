@@ -283,6 +283,124 @@ footer{background:#000;color:#86868b;font-size:14px;text-align:center;padding:10
   .map{grid-row:1/3;display:flex;align-items:center}
   .map svg{height:300px}
 }
+.ptabs{display:none}
+.copy-end{margin-top:36px;font-size:14px;color:#86868b}
+
+/* phones: every section fits the visible screen (svh = height with the browser bars showing) */
+@media (max-width:899px) and (min-height:500px){
+  :root{--bar:52px;--screen:calc(100vh - var(--bar) - var(--sat))}
+  @supports (height:100svh){:root{--screen:calc(100svh - var(--bar) - var(--sat))}}
+  body{font-size:clamp(15px,2.45svh,17px);line-height:1.45}
+  main>section{min-height:var(--screen);padding:clamp(10px,2.2svh,28px) 0;display:flex;flex-direction:column;justify-content:center}
+  main>section>.wrap{width:100%;padding-left:18px;padding-right:18px}
+  h2,.story h2{font-size:clamp(1.55rem,min(8.4vw,4.7svh),2.3rem)}
+  h3{font-size:clamp(1.02rem,2.6svh,1.25rem)}
+  .eyebrow{font-size:13px;margin-bottom:clamp(2px,.8svh,8px)}
+  .sub{font-size:clamp(.95rem,2.4svh,1.1rem);margin-top:clamp(4px,1svh,12px)}
+  .btn{min-height:48px;padding:8px 20px;font-size:16px}
+
+  .hero{height:100vh;height:100svh;min-height:0;max-height:none;padding:0;justify-content:flex-end}
+  .hero .copy{padding:0 18px calc(clamp(14px,3svh,28px) + env(safe-area-inset-bottom,0px))}
+  .hero h1{font-size:clamp(2rem,min(11.4vw,6.4svh),3.4rem)}
+  .hero p.lede{margin-top:clamp(6px,1.4svh,14px);font-size:clamp(.95rem,2.4svh,1.1rem)}
+  .hero .cta{flex-direction:row;flex-wrap:nowrap;gap:8px;margin-top:clamp(10px,2.4svh,22px)}
+  .hero .cta .btn{flex:1;padding:8px 10px;font-size:15px;white-space:nowrap}
+
+  .say p{font-size:clamp(1.5rem,min(7.4vw,4.4svh),2.4rem)}
+
+  .story>.head{padding-left:18px;padding-right:18px}
+  .stage{flex:1 1 0;display:flex;flex-direction:column;width:100%;margin:clamp(8px,1.8svh,20px) auto 0;padding:0 16px}
+  .viz{flex:1 1 0;min-height:150px;aspect-ratio:auto}
+  .viz svg{position:absolute;inset:0}
+  .tabs{margin-top:8px}
+  .tabs button{min-height:44px}
+  .caps li{padding:clamp(6px,1.4svh,16px) 4px 0}
+  .caps p{margin-top:2px}
+
+  .hurt>.wrap{flex:1 1 0;display:flex;flex-direction:column}
+  .hurt .sub{display:none}
+  .chips{margin-top:clamp(8px,1.6svh,20px);gap:6px;width:100%}
+  .chips button{min-height:44px;border-radius:13px;font-size:clamp(13px,3.7vw,16px)}
+  .result{flex:1 1 0;width:100%;display:flex;flex-direction:column;margin-top:8px;border-radius:22px}
+  .js .map{flex:1 1 0;min-height:0;position:relative;padding:0}
+  .map svg{position:absolute;inset:6px 0;width:100%;height:calc(100% - 12px)}
+  .js #panels{flex:none}
+  .panel{padding:clamp(8px,1.6svh,18px) 16px 0}
+  .panel h3{font-size:clamp(1rem,2.6svh,1.2rem)}
+  .panel ol{margin-top:clamp(3px,.8svh,8px);font-size:clamp(14px,2.2svh,16px)}
+  .panel li{grid-template-columns:24px minmax(0,1fr);padding:clamp(3px,.8svh,9px) 0;line-height:1.3}
+  .panel li::before{width:22px;height:22px;font-size:12px}
+  .panel+.panel{margin-top:0}
+  .result .foot{padding:clamp(6px,1.2svh,10px) 16px clamp(8px,1.4svh,16px)}
+  .result .foot .btn{min-height:44px}
+  .small{font-size:12px;line-height:1.35;margin-top:clamp(4px,.8svh,10px)}
+
+  .cards{margin-top:clamp(12px,2.6svh,32px);gap:8px}
+  .cards li{border-radius:20px;padding:clamp(12px,2.4svh,24px) 18px}
+  .cards p{margin-top:4px}
+
+  .line{margin-top:clamp(8px,2svh,28px)}
+  .line::before,.line::after{left:24px}
+  .line li{grid-template-columns:52px minmax(0,1fr);gap:14px;padding:clamp(4px,1.1svh,13px) 0;align-items:center}
+  .line time{width:52px;height:52px;font-size:1.15rem;border-width:2px}
+  .line time small{font-size:10px;margin-top:1px}
+  .line h3{padding-top:0}
+  .line p{margin-top:0;line-height:1.35;font-size:clamp(14px,2.2svh,16px)}
+
+  .bento{margin-top:clamp(8px,2svh,24px);gap:clamp(5px,.9svh,10px)}
+  .bento li{border-radius:16px;padding:clamp(7px,1.5svh,18px) 16px}
+  .bento h3,.bento .hi h3{font-size:clamp(1rem,2.5svh,1.2rem)}
+  .bento p{margin-top:1px;font-size:clamp(13.5px,2.15svh,15.5px);line-height:1.35}
+
+  .ready{margin-top:clamp(8px,2svh,28px)}
+  .ready li{padding:clamp(6px,1.5svh,18px) 0 clamp(6px,1.5svh,18px) 30px;line-height:1.4}
+  .ready li::before{top:clamp(10px,2svh,24px)}
+
+  .js .ptabs{display:grid;grid-template-columns:1fr 1fr;gap:3px;padding:3px;border-radius:14px;background:#e3e3e8;margin-top:clamp(8px,2svh,24px)}
+  .ptabs button{min-height:44px;border-radius:11px;font-weight:600;font-size:15px}
+  .ptabs button[aria-selected="true"]{background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+  .prices{margin-top:10px;gap:10px}
+  .js .price.off{display:none}
+  .price{border-radius:22px;padding:clamp(12px,2.2svh,24px) 18px}
+  .dur{margin-top:0;font-size:14px}
+  .amount{font-size:clamp(2.1rem,6.4svh,3.2rem);margin:clamp(4px,1svh,14px) 0 0}
+  .price ul{margin:clamp(6px,1.4svh,14px) 0 clamp(10px,2svh,22px)}
+  .price li{padding:clamp(4px,1svh,11px) 0;line-height:1.35}
+  .gift{margin-top:2px}
+
+  .person-sec>.wrap{flex:1 1 0;display:flex;flex-direction:column}
+  .person{flex:1 1 0;display:flex;flex-direction:column;gap:clamp(8px,1.8svh,20px)}
+  .person img{flex:1 1 0;min-height:110px;height:0;width:100%;aspect-ratio:auto;object-position:50% 28%;border-radius:22px}
+  .person blockquote{font-size:clamp(1.15rem,3.2svh,1.6rem);margin-bottom:clamp(4px,1svh,12px)}
+  .cv{margin-top:clamp(4px,.8svh,10px);font-size:clamp(13.5px,2.15svh,15.5px)}
+  .cv li{padding:clamp(4px,.9svh,11px) 0;line-height:1.35}
+
+  .faq{margin-top:clamp(8px,2svh,28px);gap:clamp(4px,.8svh,8px)}
+  details{border-radius:14px;padding:0 16px}
+  summary{min-height:44px;padding:4px 0;line-height:1.3}
+  details p{padding:0 0 10px;font-size:clamp(14px,2.2svh,16px);line-height:1.4}
+
+  .end{padding-bottom:calc(8px + env(safe-area-inset-bottom,0px))}
+  .end h2{font-size:clamp(1.6rem,min(8vw,4.8svh),2.4rem)}
+  .end .cta{flex-direction:row;justify-content:center;gap:8px;margin-top:clamp(12px,2.6svh,26px)}
+  .end .cta .btn{flex:1;width:auto;padding:8px 10px;white-space:nowrap}
+  .contact{margin-top:clamp(14px,4svh,48px)}
+  .contact a{min-height:48px;padding:clamp(4px,1svh,12px) 0}
+  .copy-end{margin-top:clamp(10px,2.4svh,30px)}
+}
+/* shortest phones: drop the decorative figure so the list and button stay on screen */
+@media (max-width:899px) and (min-height:500px) and (max-height:620px){
+  .js .map{display:none}
+  .hurt .eyebrow{display:none}
+  .hurt>.wrap,.result{flex:none}
+  .price-sec .eyebrow{display:none}
+  .price-sec .ptabs{margin-top:8px}
+  .price{padding:10px 16px}
+  .price h3,.price .dur{display:inline}
+  .price .dur{margin-left:6px}
+  .price li{padding:3px 0}
+  .price ul{margin:4px 0 8px}
+}
 </style>
 <script>
 (function(){var h=document.documentElement;h.className='js';
@@ -479,7 +597,11 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserve
       <p class="eyebrow">Cena</p>
       <h2>Jedna jasná cena</h2>
     </div>
-    <div class="prices">
+    <div class="ptabs" id="ptabs" role="tablist" aria-label="Vyber službu">
+      <button type="button" role="tab" aria-selected="true">Diagnostika</button>
+      <button type="button" role="tab" aria-selected="false">Fyzioterapie</button>
+    </div>
+    <div class="prices" id="prices">
       <div class="price rise">
         <h3>Běžecká diagnostika</h3>
         <p class="dur">90 minut</p>
@@ -494,7 +616,7 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserve
         <a class="btn" href="https://fyziotrend.cz" rel="noopener">Rezervovat termín</a>
         <div class="gift"><a href="mailto:info@runec.cz?subject=D%C3%A1rkov%C3%BD%20poukaz">Dárkový poukaz ›</a><span>info@runec.cz</span></div>
       </div>
-      <div class="price rise">
+      <div class="price rise off">
         <h3>Fyzioterapie</h3>
         <p class="dur">60 minut · navazující péče</p>
         <p class="amount"><small>od</small> 1&nbsp;300&nbsp;Kč <small>/&nbsp;hod</small></p>
@@ -510,7 +632,7 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserve
   </div>
 </section>
 
-<section id="kdo">
+<section id="kdo" class="person-sec">
   <div class="wrap">
     <div class="person">
       <img class="rise" src="assets/michaela-660.webp" srcset="assets/michaela-480.webp 480w, assets/michaela-660.webp 660w" sizes="(min-width: 640px) 400px, calc(100vw - 44px)" width="660" height="825" alt="Mgr. Michaela Janíčková" loading="lazy" decoding="async">
@@ -536,12 +658,12 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserve
       <h2>Ještě něco?</h2>
     </div>
     <div class="faq">
-      <details><summary>Pro koho je diagnostika?</summary><p>Pro hobby i výkonnostní běžce – pro každého, kdo chce zlepšit techniku, efektivitu běhu nebo řešit opakované obtíže.</p></details>
-      <details><summary>Co si vzít s sebou?</summary><p>Přiléhavé běžecké oblečení s odlišnou barvou vršku a spodku, běžně používané běžecké boty a oblečení přizpůsobené počasí.</p></details>
-      <details><summary>Kde diagnostika probíhá?</summary><p>Podle domluvy venku v přilehlém parku, případně na běžeckém pásu. Je nutné dát vědět, kde budeme diagnostiku provádět.</p></details>
-      <details><summary>Pomůže to i při bolestech?</summary><p>Diagnostiku přizpůsobujeme aktuálním obtížím a úrovni, cílem je odhalit příčiny a navrhnout konkrétní kroky ke zlepšení.</p></details>
-      <details><summary>Dostanu něco domů?</summary><p>Ano, v případě zájmu zasílám podrobný protokol s výsledky, hodnocením a doporučením pro další kroky.</p></details>
-      <details><summary>Storno podmínky?</summary><p>Objednaný termín je nutno zrušit minimálně 24 hodin předem. V případě neomluvení sjednaného termínu alespoň 24 hodin předem je 100&nbsp;% ceny hrazeno klientem. Děkujeme za pochopení.</p></details>
+      <details name="faq"><summary>Pro koho je diagnostika?</summary><p>Pro hobby i výkonnostní běžce – pro každého, kdo chce zlepšit techniku, efektivitu běhu nebo řešit opakované obtíže.</p></details>
+      <details name="faq"><summary>Co si vzít s sebou?</summary><p>Přiléhavé běžecké oblečení s odlišnou barvou vršku a spodku, běžně používané běžecké boty a oblečení přizpůsobené počasí.</p></details>
+      <details name="faq"><summary>Kde diagnostika probíhá?</summary><p>Podle domluvy venku v přilehlém parku, případně na běžeckém pásu. Je nutné dát vědět, kde budeme diagnostiku provádět.</p></details>
+      <details name="faq"><summary>Pomůže to i při bolestech?</summary><p>Diagnostiku přizpůsobujeme aktuálním obtížím a úrovni, cílem je odhalit příčiny a navrhnout konkrétní kroky ke zlepšení.</p></details>
+      <details name="faq"><summary>Dostanu něco domů?</summary><p>Ano, v případě zájmu zasílám podrobný protokol s výsledky, hodnocením a doporučením pro další kroky.</p></details>
+      <details name="faq"><summary>Storno podmínky?</summary><p>Objednaný termín je nutno zrušit minimálně 24 hodin předem. V případě neomluvení sjednaného termínu alespoň 24 hodin předem je 100&nbsp;% ceny hrazeno klientem. Děkujeme za pochopení.</p></details>
     </div>
   </div>
 </section>
@@ -560,10 +682,10 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserve
       <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Ostrovsk%C3%A9ho+253%2F3%2C+Praha+5" rel="noopener"><span>Adresa</span><b>Ostrovského 253/3, Praha 5</b></a></li>
       <li><a href="https://www.instagram.com/runec.cz/" rel="noopener"><span>Instagram</span><b>@runec.cz</b></a></li>
     </ul>
+    <p class="copy-end">© 2026 Runec.cz</p>
   </div>
 </section>
 </main>
-<footer>© 2026 Runec.cz</footer>
 
 <script>
 (function(){
@@ -586,6 +708,14 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserve
     $('result').setAttribute('data-area',i);
   })});
 
+  /* price switcher on phones, one open question at a time */
+  var ptabs=$('ptabs').children,prices=$('prices').children;
+  [].forEach.call(ptabs,function(t,i){t.addEventListener('click',function(){
+    [].forEach.call(ptabs,function(x,j){x.setAttribute('aria-selected',i===j);prices[j].classList.toggle('off',i!==j);prices[j].classList.add('in')});
+  })});
+  var qs=document.querySelectorAll('details');
+  [].forEach.call(qs,function(d){d.addEventListener('toggle',function(){if(d.open)[].forEach.call(qs,function(o){if(o!==d)o.open=false})})});
+
   /* words that light up */
   var words=[];
   if(move){var say=$('say');say.innerHTML=say.textContent.split(' ').map(function(w){return '<span class="w">'+w+'</span>'}).join(' ');words=say.children}
@@ -595,7 +725,8 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserve
   function setStep(n){
     step=n;stage.setAttribute('data-step',n);
     for(var i=0;i<5;i++){caps[i].classList.toggle('on',i===n);tabs[i].setAttribute('aria-selected',i===n)}
-    var v=views[n],s=v[2];
+    var v=views[n],s=v[2],box=stage.querySelector('.viz'),seen=520*box.clientHeight/(box.clientWidth||1);
+    if(seen<470)v=[400,470,Math.max(.8,Math.min(1.1,seen/300))],s=v[2];
     zoom.style.transform='translate('+(400-v[0]*s)+'px,'+(510-v[1]*s)+'px) scale('+s+')';
   }
   function play(on){
@@ -603,7 +734,7 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserve
     if(on){setStep(step);timer=setInterval(function(){setStep((step+1)%5)},4000)}
   }
   [].forEach.call(tabs,function(t,i){t.addEventListener('click',function(){touched=true;play(false);setStep(i)})});
-  setStep(0);
+  setStep(0);addEventListener('resize',function(){setStep(step)});
   if(move){new IntersectionObserver(function(es){if(!touched)play(es[0].isIntersecting)},{threshold:.5}).observe(stage)}
 
   function clamp(x){return x<0?0:x>1?1:x}
@@ -616,7 +747,7 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserve
     head.classList.toggle('dim',[].some.call(document.querySelectorAll('.hero,.story,.take,.end'),function(s){var b=s.getBoundingClientRect();return b.top<=edge&&b.bottom>edge}));
     prog.style.transform='scaleX('+clamp(y/max)+')';
     if(move){
-      var sr=$('say').getBoundingClientRect(),p=clamp((h*.85-sr.top)/(sr.height+h*.3)),n=Math.round(p*words.length);
+      var sr=$('say').getBoundingClientRect(),p=clamp((h*.9-sr.top)/(sr.height+h*.15)),n=Math.round(p*words.length);
       for(var i=0;i<words.length;i++)words[i].classList.toggle('lit',i<n);
       var lr=line.getBoundingClientRect();line.style.setProperty('--fill',clamp((h*.65-lr.top)/lr.height));
       [].forEach.call(line.children,function(li){li.classList.toggle('lit',li.getBoundingClientRect().top<h*.65)});
