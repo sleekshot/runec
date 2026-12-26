@@ -743,7 +743,7 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserve
     queued=false;
     var y=scrollY,h=innerHeight,max=root.scrollHeight-h;
     head.classList.toggle('solid',y>24);
-    var edge=head.offsetHeight-2;
+    var edge=head.offsetHeight+4;
     head.classList.toggle('dim',[].some.call(document.querySelectorAll('.hero,.story,.take,.end'),function(s){var b=s.getBoundingClientRect();return b.top<=edge&&b.bottom>edge}));
     prog.style.transform='scaleX('+clamp(y/max)+')';
     if(move){
