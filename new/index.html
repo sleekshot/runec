@@ -132,12 +132,11 @@ h3{font-size:1.2rem;letter-spacing:-.012em;font-weight:500}
 
 /* 5 timeline */
 .tl{display:flex;flex-direction:column;margin-top:clamp(12px,2.6vh,28px)}
-.tl li{flex:var(--m) 0 auto;display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;border-top:1px solid var(--ln);padding:clamp(5px,1.1vh,14px) 0 2px}
+.tl li{flex:1 0 auto;display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;border-top:1px solid var(--ln);padding:clamp(5px,1.1vh,14px) 0 2px}
 .tl time{font:500 12px/1.9 var(--mono);color:var(--mu);font-variant-numeric:tabular-nums}
 .tl i{display:none}
 .tl h3{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:clamp(1.1rem,2.8vh,1.45rem);font-weight:400}
 .tl h3 small{font:500 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mu);white-space:nowrap}
-.tl li.main h3,.tl li.main h3 small,.tl li.main time{color:var(--o)}
 .tl p{color:var(--mu);font-size:.92em;line-height:1.3;margin-top:2px}
 .tl li.end{flex:none;border-bottom:1px solid var(--ln);padding:6px 0}
 .tl li.end span{font:500 11px/1.9 var(--mono);letter-spacing:.08em;text-transform:uppercase}
@@ -321,7 +320,6 @@ html:not(.js) .x,html:not(.js) .menubtn,html:not(.js) .seg,html:not(.js) .dots{d
   .bands{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
   .bands li{min-height:320px;padding:24px 0}
   .tl,.qs,.doc,.kit,.policy{max-width:760px}
-  .tl li{min-height:calc(var(--m) * 3px + 44px)}
   .seg{display:none}
   .bibs{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:36px}
   .js .bib.off{display:flex}
