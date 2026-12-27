@@ -91,8 +91,17 @@ main{padding-bottom:var(--dock)}
 .seg button[aria-selected="true"]{background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.14)}
 .dark .seg{background:#1c1c1e;color:#c7c7cc}
 .dark .seg button[aria-selected="true"]{background:var(--g);color:#fff;box-shadow:none}
-#video .seg{margin-top:clamp(10px,2vh,18px)}
-html:not(.js) .seg{display:none}
+.lead{margin-top:6px}
+.look .lead{color:#b9b9bf}
+.chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:clamp(8px,1.6vh,16px)}
+.chips button{min-height:44px;padding:4px 6px;border-radius:13px;background:#1c1c1e;color:#e8e8ed;font-weight:650;font-size:clamp(13px,3.6vw,15px);line-height:1.15}
+.chips button[aria-pressed="true"]{background:var(--g);color:#fff}
+.dots{display:flex;justify-content:center;gap:7px;padding:8px 0 2px;min-height:17px}
+.dots i{width:7px;height:7px;border-radius:50%;background:#48484a;transition:background .2s,width .2s}
+.dots i.on{width:20px;border-radius:7px;background:var(--o)}
+.more{flex:none;min-height:46px;margin-top:4px;border-radius:999px;background:#fff;color:#000;font-weight:700;font-size:15px}
+.card[hidden]{display:none}
+html:not(.js) .seg,html:not(.js) .chips,html:not(.js) .more{display:none}
 .rail{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:10px calc(-1 * var(--pad)) 0;padding:0 var(--pad);scrollbar-width:none;overscroll-behavior-x:contain}
 .rail::-webkit-scrollbar{display:none}
 .card{flex:0 0 90%;scroll-snap-align:center;display:flex;flex-direction:column;background:#141416;border-radius:24px;overflow:hidden}
@@ -116,14 +125,6 @@ html:not(.js) .seg{display:none}
 @keyframes breathe{50%{transform:scale(1.18)}}
 .js-move .card.on .acc.march{stroke-dasharray:10 9;animation:march 1s linear infinite}
 @keyframes march{to{stroke-dashoffset:-19}}
-
-/* 4 problems: big tap targets, answer in a bottom sheet */
-.lead{color:var(--mut);margin-top:6px}
-.tiles{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:minmax(72px,1fr);gap:8px;margin-top:clamp(10px,2.2vh,22px)}
-.tiles button{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;text-align:left;background:#fff;border-radius:22px;padding:14px 16px;font-size:clamp(1.05rem,4.9vw,1.35rem);font-weight:750;letter-spacing:-.02em;line-height:1.15}
-.tiles button::before{content:"+";align-self:flex-end;width:30px;height:30px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-size:21px;font-weight:400;line-height:1;color:var(--g)}
-.tiles button.alt{background:var(--g);color:#fff}
-.tiles button.alt::before{background:rgba(255,255,255,.18);color:#fff}
 
 /* bottom sheets */
 dialog{border:0;padding:0;width:100%;max-width:560px;max-height:88vh;margin:auto auto 0;border-radius:26px 26px 0 0;background:#fff;color:var(--ink);overflow:auto;overscroll-behavior:contain}
@@ -259,6 +260,12 @@ html:not(.js) .x,html:not(.js) .menubtn{display:none}
   .person{padding:0}
   .k{margin-bottom:3px;font-size:11px}
   .lead{display:none}
+  .chips{margin-top:6px}
+  .chips button{min-height:40px}
+  .dots{padding:5px 0 0;min-height:12px}
+  .more{min-height:42px}
+  .look .card div.txt{padding:0 14px 10px}
+  .look .card p{font-size:13.5px;line-height:1.3}
   .art{min-height:130px}
   .tl{margin-top:8px;gap:2px}
   .tl p{padding-bottom:2px;font-size:13.5px}
@@ -311,10 +318,12 @@ html:not(.js) .x,html:not(.js) .menubtn{display:none}
   .why{justify-content:space-between}
   .why .bgimg{object-position:50% 40%;top:0;height:100%}
   .why h2{font-size:4rem}
-  #video .seg{display:none}
-  .rail{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:28px 0 0;padding:0;overflow:visible}
+  .chips{grid-template-columns:repeat(6,minmax(0,1fr));margin-top:24px}
+  .rail{justify-content:center;margin:24px 0 0;padding:0;overflow:visible}
+  .card{flex:0 1 200px}
+  .dots{display:none}
+  .more{align-self:center;padding:0 26px;margin-top:20px}
   .art{flex:none;height:230px}
-  .tiles{grid-template-columns:repeat(3,1fr);grid-auto-rows:170px}
   .who{padding:56px var(--pad)}
   .who header{padding:0 0 28px}
   .bands{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
@@ -366,20 +375,23 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserve
   <p class="rise">Podíváme se na ni spolu, ze záznamu i naživo. A hned ji začneme ladit.</p>
 </section>
 
-<section class="s dark" id="video">
+<section class="s dark look" id="potize">
+  <span id="video"></span>
   <header>
     <p class="k">Videoanalýza</p>
-    <h2>Co na tvém běhu sledujeme</h2>
+    <h2>Co tě trápí?</h2>
+    <p class="lead">Vyber a uvidíš, co budeme na videu sledovat.</p>
   </header>
-  <div class="seg" id="vtabs" role="tablist" aria-label="Co sledujeme">
-    <button type="button" role="tab" aria-selected="true">Došlap</button>
-    <button type="button" role="tab" aria-selected="false">Nohy</button>
-    <button type="button" role="tab" aria-selected="false">Trup</button>
-    <button type="button" role="tab" aria-selected="false">Kadence</button>
-    <button type="button" role="tab" aria-selected="false">Dech</button>
+  <div class="chips" id="chips" role="group" aria-label="Vyber potíž">
+    <button type="button" aria-pressed="true" data-sheet="p5" data-show="doslap nohy trup kadence dech">Chci se zlepšit</button>
+    <button type="button" aria-pressed="false" data-sheet="p0" data-show="doslap nohy kadence">Koleno</button>
+    <button type="button" aria-pressed="false" data-sheet="p1" data-show="doslap kadence nohy">Holeň</button>
+    <button type="button" aria-pressed="false" data-sheet="p2" data-show="nohy doslap">Achillovka</button>
+    <button type="button" aria-pressed="false" data-sheet="p3" data-show="trup nohy">Kyčel</button>
+    <button type="button" aria-pressed="false" data-sheet="p4" data-show="doslap nohy">Chodidlo</button>
   </div>
   <ol class="rail fill" id="rail">
-    <li class="card on">
+    <li class="card on" data-k="doslap">
       <div class="art"><svg viewBox="0 0 300 300" role="img" aria-label="Schéma: kde noha dopadá vůči těžišti">
         <path class="thin dash" d="M112,52 V250"/>
         <path class="ln" d="M112,52 L170,135 L204,214"/>
@@ -392,7 +404,7 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserve
       </svg></div>
       <div class="txt"><h3>Došlap</h3><p>Kam a jak pokládáš nohu vzhledem k tělu.</p></div>
     </li>
-    <li class="card">
+    <li class="card" data-k="nohy">
       <div class="art"><svg viewBox="0 0 300 300" role="img" aria-label="Schéma: kyčel, koleno a kotník">
         <path class="ln" d="M112,50 L196,148 L128,248 L182,262"/>
         <path class="acc march" d="M170,118 A40,40 0 0 0 174,181"/>
@@ -402,7 +414,7 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserve
       </svg></div>
       <div class="txt"><h3>Kotník, koleno, kyčel</h3><p>Jak tyhle tři klouby spolupracují, když se o nohu opřeš.</p></div>
     </li>
-    <li class="card">
+    <li class="card" data-k="trup">
       <div class="art"><svg viewBox="0 0 300 300" role="img" aria-label="Schéma: náklon trupu, hlava a paže">
         <path class="thin dash" d="M136,256 V36"/>
         <path class="ln" d="M136,256 L174,112" style="stroke-width:22"/>
@@ -414,7 +426,7 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserve
       </svg></div>
       <div class="txt"><h3>Držení těla</h3><p>Co během běhu dělá trup, hlava a paže.</p></div>
     </li>
-    <li class="card">
+    <li class="card" data-k="kadence">
       <div class="art"><svg viewBox="0 0 300 300" role="img" aria-label="Schéma: rytmus kroků levé a pravé nohy">
         <path class="thin" d="M16,150 H284"/>
         <path class="thin" d="M40,140 v20 M84,140 v20 M128,140 v20 M172,140 v20 M216,140 v20 M260,140 v20"/>
@@ -428,7 +440,7 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserve
       </svg></div>
       <div class="txt"><h3>Kadence</h3><p>Kolik kroků uděláš za minutu a jaký má tvůj běh rytmus.</p></div>
     </li>
-    <li class="card">
+    <li class="card" data-k="dech">
       <div class="art"><svg viewBox="0 0 300 300" role="img" aria-label="Schéma: nádech a výdech">
         <g class="lung"><circle cx="150" cy="122" r="92" fill="none" stroke="#a9dcb4" stroke-width="2" opacity=".35"/><circle cx="150" cy="122" r="66" fill="#a9dcb4" opacity=".18"/><circle cx="150" cy="122" r="40" fill="#a9dcb4"/></g>
         <path class="acc" d="M20,254 C42,254 50,222 80,222 S118,286 150,286 S188,222 220,222 S258,254 280,254"/>
@@ -437,22 +449,8 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserve
       <div class="txt"><h3>Dýchání</h3><p>Jak dýcháš v pohybu. Řešíme podle potřeby a úrovně.</p></div>
     </li>
   </ol>
-</section>
-
-<section class="s soft" id="potize">
-  <header>
-    <p class="k">Tvoje potíže</p>
-    <h2>Co tě trápí?</h2>
-    <p class="lead">Ťukni a uvidíš, na co se zaměříme.</p>
-  </header>
-  <div class="tiles fill">
-    <button type="button" data-open="p0">Koleno</button>
-    <button type="button" data-open="p1">Holeň</button>
-    <button type="button" data-open="p2">Achillovka</button>
-    <button type="button" data-open="p3">Kyčel</button>
-    <button type="button" data-open="p4">Chodidlo</button>
-    <button type="button" data-open="p5" class="alt">Chci se zlepšit</button>
-  </div>
+  <div class="dots" id="dots" aria-hidden="true"></div>
+  <button type="button" class="more" id="more" data-open="p5">Na co se přesně podíváme →</button>
   <dialog id="p0" aria-label="Koleno"><div class="sh"><div class="shhead"><h3>Koleno: na co se podíváme</h3><button type="button" class="x" data-close aria-label="Zavřít">×</button></div><ol><li>Došlap a kam dopadá noha vůči tělu</li><li>Spolupráce kyčle, kolene a kotníku</li><li>Kadence a délka kroku</li></ol><a class="btn" href="#cena">Rezervovat diagnostiku</a><p class="small">Tohle není diagnóza. Při silné nebo náhlé bolesti nejdřív navštiv lékaře.</p></div></dialog>
   <dialog id="p1" aria-label="Holeň"><div class="sh"><div class="shhead"><h3>Holeň: na co se podíváme</h3><button type="button" class="x" data-close aria-label="Zavřít">×</button></div><ol><li>Způsob došlapu</li><li>Kadence a délka kroku</li><li>Práce kotníku a lýtka</li></ol><a class="btn" href="#cena">Rezervovat diagnostiku</a><p class="small">Tohle není diagnóza. Při silné nebo náhlé bolesti nejdřív navštiv lékaře.</p></div></dialog>
   <dialog id="p2" aria-label="Achillovka"><div class="sh"><div class="shhead"><h3>Achillovka: na co se podíváme</h3><button type="button" class="x" data-close aria-label="Zavřít">×</button></div><ol><li>Práce kotníku a lýtka při odrazu</li><li>Došlap</li><li>Cviky na posílení slabých míst</li></ol><a class="btn" href="#cena">Rezervovat diagnostiku</a><p class="small">Tohle není diagnóza. Při silné nebo náhlé bolesti nejdřív navštiv lékaře.</p></div></dialog>
@@ -616,7 +614,6 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserve
 </nav>
 <dialog id="menu" aria-label="Menu"><div class="sh"><div class="shhead"><h3>Kam dál?</h3><button type="button" class="x" data-close aria-label="Zavřít">×</button></div>
   <div class="menulist">
-    <a href="#video">Co sledujeme</a>
     <a href="#potize">Co tě trápí</a>
     <a href="#prubeh">Průběh</a>
     <a href="#priprava">Příprava</a>
@@ -624,6 +621,7 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserve
     <a href="#kdo">Kdo tě povede</a>
     <a href="#otazky">Otázky</a>
     <a href="#kontakt">Kontakt</a>
+    <a href="#top">Úvod</a>
   </div>
 </div></dialog>
 
@@ -644,15 +642,24 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserve
     });
   });
 
-  /* swipe cards and their tabs */
-  var rail=$('rail'),cards=[].slice.call(rail.children),tabs=[].slice.call($('vtabs').children);
-  function mark(i){tabs.forEach(function(t,j){t.setAttribute('aria-selected',i===j);cards[j].classList.toggle('on',i===j)})}
-  tabs.forEach(function(t,i){t.addEventListener('click',function(){
-    rail.scrollTo({left:cards[i].offsetLeft-(rail.clientWidth-cards[i].offsetWidth)/2-rail.offsetLeft,behavior:'smooth'});mark(i);
-  })});
+  /* one screen: pick what bothers you, swipe what we watch for it */
+  var rail=$('rail'),dots=$('dots'),more=$('more'),chips=[].slice.call($('chips').children);
+  var byKey={};[].slice.call(rail.children).forEach(function(c){byKey[c.getAttribute('data-k')]=c});
+  var shown=[];
+  function mark(i){shown.forEach(function(c,j){c.classList.toggle('on',i===j)});[].forEach.call(dots.children,function(d,j){d.classList.toggle('on',i===j)})}
+  function pick(chip){
+    chips.forEach(function(x){x.setAttribute('aria-pressed',x===chip)});
+    Object.keys(byKey).forEach(function(k){byKey[k].hidden=true;byKey[k].classList.remove('on')});
+    shown=chip.getAttribute('data-show').split(' ').map(function(k){var c=byKey[k];c.hidden=false;rail.appendChild(c);return c});
+    dots.innerHTML=new Array(shown.length+1).join('<i></i>');
+    more.setAttribute('data-open',chip.getAttribute('data-sheet'));
+    rail.scrollLeft=0;mark(0);
+  }
+  chips.forEach(function(x){x.addEventListener('click',function(){pick(x)})});
+  pick(chips[0]);
   var rt;rail.addEventListener('scroll',function(){clearTimeout(rt);rt=setTimeout(function(){
     var mid=rail.getBoundingClientRect().left+rail.clientWidth/2,best=0,d=1e9;
-    cards.forEach(function(c,i){var r=c.getBoundingClientRect(),x=Math.abs(r.left+r.width/2-mid);if(x<d){d=x;best=i}});
+    shown.forEach(function(c,i){var r=c.getBoundingClientRect(),x=Math.abs(r.left+r.width/2-mid);if(x<d){d=x;best=i}});
     mark(best);
   },80)},{passive:true});
 
