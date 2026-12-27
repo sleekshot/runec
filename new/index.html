@@ -74,7 +74,6 @@ main{padding-bottom:var(--dock)}
 .hero h1 span{display:block}
 .hero p.lede{margin-top:clamp(8px,1.6vh,14px);color:#e8e8ed;font-size:1.08rem;max-width:22em}
 .heromore{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:clamp(10px,2vh,20px);border-top:1px solid rgba(255,255,255,.25);padding-top:6px}
-.heromore span{font-weight:700}
 .heromore a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:var(--gl)}
 
 /* 2 why */
@@ -93,15 +92,9 @@ main{padding-bottom:var(--dock)}
 .dark .seg button[aria-selected="true"]{background:var(--g);color:#fff;box-shadow:none}
 .lead{margin-top:6px}
 .look .lead{color:#b9b9bf}
-.chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:clamp(8px,1.6vh,16px)}
-.chips button{min-height:44px;padding:4px 6px;border-radius:13px;background:#1c1c1e;color:#e8e8ed;font-weight:650;font-size:clamp(13px,3.6vw,15px);line-height:1.15}
-.chips button[aria-pressed="true"]{background:var(--g);color:#fff}
 .dots{display:flex;justify-content:center;gap:7px;padding:8px 0 2px;min-height:17px}
 .dots i{width:7px;height:7px;border-radius:50%;background:#48484a;transition:background .2s,width .2s}
 .dots i.on{width:20px;border-radius:7px;background:var(--o)}
-.more{flex:none;min-height:46px;margin-top:4px;border-radius:999px;background:#fff;color:#000;font-weight:700;font-size:15px}
-.card[hidden]{display:none}
-html:not(.js) .seg,html:not(.js) .chips,html:not(.js) .more{display:none}
 .rail{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:10px calc(-1 * var(--pad)) 0;padding:0 var(--pad);scrollbar-width:none;overscroll-behavior-x:contain}
 .rail::-webkit-scrollbar{display:none}
 .card{flex:0 0 90%;scroll-snap-align:center;display:flex;flex-direction:column;background:#141416;border-radius:24px;overflow:hidden}
@@ -137,26 +130,22 @@ dialog[open]{animation:sheet .28s cubic-bezier(.2,.8,.2,1)}
 .shhead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
 .shhead h3{font-size:1.35rem;padding-top:8px}
 .x{flex:none;width:44px;height:44px;border-radius:50%;background:var(--soft);font-size:24px;line-height:1}
-.sh ol{counter-reset:n;margin:12px 0 16px}
-.sh ol li{counter-increment:n;display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
-.sh ol li::before{content:counter(n);width:28px;height:28px;border-radius:50%;background:var(--o);display:grid;place-items:center;font-weight:800;font-size:14px}
-.sh .btn{width:100%}
-.small{font-size:13px;color:var(--mut);margin-top:10px;text-align:center;line-height:1.4}
 .sh p.ans{margin:14px 0 8px;font-size:1.08rem;line-height:1.55}
 html:not(.js) dialog:not(#menu){display:block;position:static;max-height:none;margin:8px auto;border-radius:18px;color:var(--ink)}
 html:not(.js) .x,html:not(.js) .menubtn{display:none}
 
-/* 5 who: three full-width colour bands */
-.who{padding-left:0;padding-right:0;padding-bottom:0}
-.who header{padding:0 var(--pad) clamp(10px,2.2vh,22px)}
-.bands{display:flex;flex-direction:column}
-.bands li{flex:1 0 auto;display:grid;grid-template-columns:minmax(0,1fr) 52px;align-items:center;gap:14px;padding:clamp(10px,2vh,24px) var(--pad)}
-.bands h3{font-size:clamp(1.25rem,min(6.6vw,3.6vh),1.9rem);letter-spacing:-.025em}
-.bands p{margin-top:4px;line-height:1.35}
-.bands svg{width:52px;height:52px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
-.b1{background:var(--g);color:#fff}
-.b2{background:var(--o);color:var(--ink)}
-.b3{background:var(--ink);color:#fff}
+/* 5 who: three equal cards, one path drawing each */
+.bands{display:flex;flex-direction:column;gap:8px;margin-top:clamp(10px,2.2vh,22px)}
+.bands li{flex:1 1 auto;display:flex;flex-direction:column;background:var(--soft);border-radius:22px;padding:clamp(10px,1.6vh,22px) 18px}
+.bands .path{position:relative;flex:1 1 0;min-height:30px;margin-bottom:6px}
+.bands svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.bands .way{stroke:var(--g);stroke-width:4}
+.bands .gap{stroke:#8e8e93;stroke-width:3;stroke-dasharray:2 9}
+.bands .stop{stroke:var(--o);stroke-width:5}
+.bands .dot{fill:var(--o)}
+.bands .flag{fill:var(--ink)}
+.bands h3{font-size:clamp(1.15rem,min(5.6vw,3vh),1.5rem);letter-spacing:-.025em}
+.bands p{color:var(--mut);margin-top:3px;font-size:.95em;line-height:1.32}
 
 /* 6 timeline drawn to scale */
 .tl{display:flex;flex-direction:column;gap:3px;margin-top:clamp(10px,2.2vh,22px)}
@@ -183,11 +172,11 @@ html:not(.js) .x,html:not(.js) .menubtn{display:none}
 .doc p{color:var(--mut);font-size:.9em;line-height:1.32;margin-top:1px}
 
 /* 8 prepare */
-.kit{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:auto;gap:8px;margin-top:clamp(10px,2.2vh,22px)}
-.kit li{display:flex;flex-direction:column;justify-content:flex-end;background:#fff;border-radius:22px;padding:clamp(8px,1.4vh,18px) 12px}
-.kit svg{width:clamp(26px,4.6vh,56px);height:clamp(26px,4.6vh,56px);fill:none;stroke:var(--g);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;margin-bottom:auto}
-.kit h3{margin-top:5px}
-.kit p{color:var(--mut);font-size:.9em;line-height:1.32;margin-top:3px}
+.kit{display:flex;flex-direction:column;background:#fff;border-radius:22px;padding:2px 16px;margin-top:clamp(10px,2.2vh,22px)}
+.kit li{flex:1 0 auto;display:grid;grid-template-columns:34px minmax(0,1fr);column-gap:14px;align-content:center;padding:clamp(7px,1.3vh,18px) 0;border-top:1px solid var(--line)}
+.kit li:first-child{border-top:0}
+.kit svg{grid-row:1/span 2;align-self:center;width:34px;height:34px;fill:none;stroke:var(--g);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.kit p{color:var(--mut);font-size:.9em;line-height:1.32;margin-top:2px}
 .policy{flex:none;margin-top:8px;border-radius:18px;background:var(--o);padding:clamp(8px,1.4vh,14px) 16px;line-height:1.3;font-size:.95em}
 .policy b{display:block}
 
@@ -256,14 +245,9 @@ html:not(.js) .x,html:not(.js) .menubtn{display:none}
 /* very short screens */
 @media (max-width:899px) and (max-height:620px){
   .s{padding-top:calc(var(--sat) + 12px);padding-bottom:10px}
-  .who{padding-bottom:0}
   .person{padding:0}
   .k{margin-bottom:3px;font-size:11px}
-  .lead{display:none}
-  .chips{margin-top:6px}
-  .chips button{min-height:40px}
   .dots{padding:5px 0 0;min-height:12px}
-  .more{min-height:42px}
   .look .card div.txt{padding:0 14px 10px}
   .look .card p{font-size:13.5px;line-height:1.3}
   .art{min-height:130px}
@@ -277,18 +261,20 @@ html:not(.js) .x,html:not(.js) .menubtn{display:none}
   .amount{margin:0}
   .bib .btn{min-height:44px}
   .kit p{font-size:13px}
-  .kit svg{width:28px;height:28px}
   .bio{padding-top:12px}
   .cv{font-size:13px}
+}
+@media (max-width:899px) and (max-height:520px){
+  .bands .path{display:none}
+  .bands li{justify-content:center}
+  .kit li{padding:4px 0}
 }
 @media (max-width:899px) and (max-height:700px){
   .kit p{font-size:13.5px;line-height:1.28}
 }
 @media (max-width:359px){
   .dock .btn{padding:8px 14px;font-size:15px}
-  .kit li{padding:8px 10px}
   .kit p{font-size:12.5px}
-  .kit svg{width:22px;height:22px}
   .doc{padding-left:12px;padding-right:12px}
   .doc p{font-size:12.5px}
   .ways a{padding:10px}
@@ -318,21 +304,16 @@ html:not(.js) .x,html:not(.js) .menubtn{display:none}
   .why{justify-content:space-between}
   .why .bgimg{object-position:50% 40%;top:0;height:100%}
   .why h2{font-size:4rem}
-  .chips{grid-template-columns:repeat(6,minmax(0,1fr));margin-top:24px}
   .rail{justify-content:center;margin:24px 0 0;padding:0;overflow:visible}
   .card{flex:0 1 200px}
   .dots{display:none}
-  .more{align-self:center;padding:0 26px;margin-top:20px}
   .art{flex:none;height:230px}
-  .who{padding:56px var(--pad)}
-  .who header{padding:0 0 28px}
-  .bands{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-  .bands li{grid-template-columns:1fr;align-content:space-between;min-height:320px;border-radius:24px;padding:28px}
-  .bands svg{order:-1}
+  .bands{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:28px}
+  .bands li{min-height:300px;padding:28px}
   .tl,.qs{max-width:720px}
   .tl li{min-height:calc(var(--m) * 4px + 40px)}
   .doc{max-width:640px}
-  .kit{grid-template-columns:repeat(4,1fr);grid-auto-rows:280px}
+  .kit,.policy{max-width:640px}
   .policy{margin-top:12px}
   .pay .seg{display:none}
   .bibs{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px}
@@ -365,7 +346,7 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserve
     <p class="k">Běžecká diagnostika · Praha 5</p>
     <h1><span>Tvůj běh</span> <span>pod</span> <span>drobnohledem.</span></h1>
     <p class="lede">90 minut videoanalýzy a práce na technice. Odejdeš s jasným plánem, co dál.</p>
-    <div class="heromore"><span>90 min · 3&nbsp;000&nbsp;Kč</span><a href="#proc">Jak to funguje ↓</a></div>
+    <div class="heromore"><a href="#proc">Jak to funguje ↓</a></div>
   </div>
 </section>
 
@@ -380,18 +361,10 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserve
   <header>
     <p class="k">Videoanalýza</p>
     <h2>Co tě trápí?</h2>
-    <p class="lead">Vyber a uvidíš, co budeme na videu sledovat.</p>
+    <p class="lead">Koleno, holeň, achillovka, kyčel, chodidlo, nebo se chceš jen zlepšit? Tohle na videu sledujeme.</p>
   </header>
-  <div class="chips" id="chips" role="group" aria-label="Vyber potíž">
-    <button type="button" aria-pressed="true" data-sheet="p5" data-show="doslap nohy trup kadence dech">Chci se zlepšit</button>
-    <button type="button" aria-pressed="false" data-sheet="p0" data-show="doslap nohy kadence">Koleno</button>
-    <button type="button" aria-pressed="false" data-sheet="p1" data-show="doslap kadence nohy">Holeň</button>
-    <button type="button" aria-pressed="false" data-sheet="p2" data-show="nohy doslap">Achillovka</button>
-    <button type="button" aria-pressed="false" data-sheet="p3" data-show="trup nohy">Kyčel</button>
-    <button type="button" aria-pressed="false" data-sheet="p4" data-show="doslap nohy">Chodidlo</button>
-  </div>
   <ol class="rail fill" id="rail">
-    <li class="card on" data-k="doslap">
+    <li class="card on">
       <div class="art"><svg viewBox="0 0 300 300" role="img" aria-label="Schéma: kde noha dopadá vůči těžišti">
         <path class="thin dash" d="M112,52 V250"/>
         <path class="ln" d="M112,52 L170,135 L204,214"/>
@@ -404,7 +377,7 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserve
       </svg></div>
       <div class="txt"><h3>Došlap</h3><p>Kam a jak pokládáš nohu vzhledem k tělu.</p></div>
     </li>
-    <li class="card" data-k="nohy">
+    <li class="card">
       <div class="art"><svg viewBox="0 0 300 300" role="img" aria-label="Schéma: kyčel, koleno a kotník">
         <path class="ln" d="M112,50 L196,148 L128,248 L182,262"/>
         <path class="acc march" d="M170,118 A40,40 0 0 0 174,181"/>
@@ -414,7 +387,7 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserve
       </svg></div>
       <div class="txt"><h3>Kotník, koleno, kyčel</h3><p>Jak tyhle tři klouby spolupracují, když se o nohu opřeš.</p></div>
     </li>
-    <li class="card" data-k="trup">
+    <li class="card">
       <div class="art"><svg viewBox="0 0 300 300" role="img" aria-label="Schéma: náklon trupu, hlava a paže">
         <path class="thin dash" d="M136,256 V36"/>
         <path class="ln" d="M136,256 L174,112" style="stroke-width:22"/>
@@ -426,7 +399,7 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserve
       </svg></div>
       <div class="txt"><h3>Držení těla</h3><p>Co během běhu dělá trup, hlava a paže.</p></div>
     </li>
-    <li class="card" data-k="kadence">
+    <li class="card">
       <div class="art"><svg viewBox="0 0 300 300" role="img" aria-label="Schéma: rytmus kroků levé a pravé nohy">
         <path class="thin" d="M16,150 H284"/>
         <path class="thin" d="M40,140 v20 M84,140 v20 M128,140 v20 M172,140 v20 M216,140 v20 M260,140 v20"/>
@@ -440,7 +413,7 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserve
       </svg></div>
       <div class="txt"><h3>Kadence</h3><p>Kolik kroků uděláš za minutu a jaký má tvůj běh rytmus.</p></div>
     </li>
-    <li class="card" data-k="dech">
+    <li class="card">
       <div class="art"><svg viewBox="0 0 300 300" role="img" aria-label="Schéma: nádech a výdech">
         <g class="lung"><circle cx="150" cy="122" r="92" fill="none" stroke="#a9dcb4" stroke-width="2" opacity=".35"/><circle cx="150" cy="122" r="66" fill="#a9dcb4" opacity=".18"/><circle cx="150" cy="122" r="40" fill="#a9dcb4"/></g>
         <path class="acc" d="M20,254 C42,254 50,222 80,222 S118,286 150,286 S188,222 220,222 S258,254 280,254"/>
@@ -450,27 +423,17 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserve
     </li>
   </ol>
   <div class="dots" id="dots" aria-hidden="true"></div>
-  <button type="button" class="more" id="more" data-open="p5">Na co se přesně podíváme →</button>
-  <dialog id="p0" aria-label="Koleno"><div class="sh"><div class="shhead"><h3>Koleno: na co se podíváme</h3><button type="button" class="x" data-close aria-label="Zavřít">×</button></div><ol><li>Došlap a kam dopadá noha vůči tělu</li><li>Spolupráce kyčle, kolene a kotníku</li><li>Kadence a délka kroku</li></ol><a class="btn" href="#cena">Rezervovat diagnostiku</a><p class="small">Tohle není diagnóza. Při silné nebo náhlé bolesti nejdřív navštiv lékaře.</p></div></dialog>
-  <dialog id="p1" aria-label="Holeň"><div class="sh"><div class="shhead"><h3>Holeň: na co se podíváme</h3><button type="button" class="x" data-close aria-label="Zavřít">×</button></div><ol><li>Způsob došlapu</li><li>Kadence a délka kroku</li><li>Práce kotníku a lýtka</li></ol><a class="btn" href="#cena">Rezervovat diagnostiku</a><p class="small">Tohle není diagnóza. Při silné nebo náhlé bolesti nejdřív navštiv lékaře.</p></div></dialog>
-  <dialog id="p2" aria-label="Achillovka"><div class="sh"><div class="shhead"><h3>Achillovka: na co se podíváme</h3><button type="button" class="x" data-close aria-label="Zavřít">×</button></div><ol><li>Práce kotníku a lýtka při odrazu</li><li>Došlap</li><li>Cviky na posílení slabých míst</li></ol><a class="btn" href="#cena">Rezervovat diagnostiku</a><p class="small">Tohle není diagnóza. Při silné nebo náhlé bolesti nejdřív navštiv lékaře.</p></div></dialog>
-  <dialog id="p3" aria-label="Kyčel"><div class="sh"><div class="shhead"><h3>Kyčel: na co se podíváme</h3><button type="button" class="x" data-close aria-label="Zavřít">×</button></div><ol><li>Držení trupu a pánve</li><li>Práce kyčle při odrazu</li><li>Kompenzační cvičení</li></ol><a class="btn" href="#cena">Rezervovat diagnostiku</a><p class="small">Tohle není diagnóza. Při silné nebo náhlé bolesti nejdřív navštiv lékaře.</p></div></dialog>
-  <dialog id="p4" aria-label="Chodidlo"><div class="sh"><div class="shhead"><h3>Chodidlo: na co se podíváme</h3><button type="button" class="x" data-close aria-label="Zavřít">×</button></div><ol><li>Způsob došlapu</li><li>Práce kotníku</li><li>Cviky pro chodidlo a lýtko</li></ol><a class="btn" href="#cena">Rezervovat diagnostiku</a><p class="small">Tohle není diagnóza. Při silné nebo náhlé bolesti nejdřív navštiv lékaře.</p></div></dialog>
-  <dialog id="p5" aria-label="Chci se zlepšit"><div class="sh"><div class="shhead"><h3>Chci se zlepšit: na co se podíváme</h3><button type="button" class="x" data-close aria-label="Zavřít">×</button></div><ol><li>Efektivita tvého kroku</li><li>Technika na míru</li><li>Prevence zranění</li></ol><a class="btn" href="#cena">Rezervovat diagnostiku</a><p class="small">Tohle není diagnóza. Při silné nebo náhlé bolesti nejdřív navštiv lékaře.</p></div></dialog>
 </section>
 
-<section class="s who" id="pro-koho">
+<section class="s" id="pro-koho">
   <header>
     <p class="k">Pro hobby i výkonnostní běžce</p>
     <h2>Ať běháš jakkoli</h2>
   </header>
   <ul class="bands fill">
-    <li class="b1"><div><h3>Začínáš s během</h3><p>Projdeme základy techniky a ukážeme, na co se soustředit jako první.</p></div>
-      <svg viewBox="0 0 52 52" aria-hidden="true"><path d="M26,46 V24 M26,28 C26,16 18,10 7,10 C7,21 15,28 26,28 M26,24 C26,13 34,6 45,6 C45,17 37,24 26,24"/></svg></li>
-    <li class="b2"><div><h3>Trénuješ na závod</h3><p>Podíváme se na efektivitu tvého kroku a vybereme drilly na míru.</p></div>
-      <svg viewBox="0 0 52 52" aria-hidden="true"><path d="M10,48 V6 M10,8 H44 V30 H10"/><path fill="currentColor" stroke="none" d="M10,8h11v11H10zM32,8h12v11H32zM21,19h11v11H21z"/></svg></li>
-    <li class="b3"><div><h3>Vracíš se po pauze</h3><p>Probereme, co tě zastavilo, a na co si při návratu dát pozor.</p></div>
-      <svg viewBox="0 0 52 52" aria-hidden="true"><path d="M10,24 A17,17 0 1 1 14,38 M6,14 L10,25 L21,22"/></svg></li>
+    <li><div class="path"><svg viewBox="0 0 300 48" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><path class="way" d="M10,38 C70,38 90,30 140,28"/><path class="gap" d="M154,27 C200,25 230,16 290,10"/><circle class="dot" cx="10" cy="38" r="8"/></svg></div><h3>Začínáš s během</h3><p>Projdeme základy techniky a ukážeme, na co se soustředit jako první.</p></li>
+    <li><div class="path"><svg viewBox="0 0 300 48" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><path class="way" d="M10,40 L60,31 L84,35 L138,22 L162,26 L262,8"/><circle class="dot" cx="10" cy="40" r="8"/><path class="way" style="stroke:#111113;stroke-width:3" d="M270,44 V4"/><path class="flag" d="M272,4h8v7h-8zM288,4h8v7h-8zM280,11h8v7h-8zM272,18h8v7h-8zM288,18h8v7h-8z"/></svg></div><h3>Trénuješ na závod</h3><p>Podíváme se na efektivitu tvého kroku a vybereme drilly na míru.</p></li>
+    <li><div class="path"><svg viewBox="0 0 300 48" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><path class="way" d="M10,30 C34,30 50,34 78,34"/><path class="stop" d="M112,24 V44 M126,24 V44"/><path class="gap" d="M90,34 H100 M140,34 H158"/><path class="way" d="M170,34 C210,34 236,20 290,10"/><circle class="dot" cx="170" cy="34" r="8"/></svg></div><h3>Vracíš se po pauze</h3><p>Probereme, co tě zastavilo, a na co si při návratu dát pozor.</p></li>
   </ul>
 </section>
 
@@ -642,21 +605,11 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserve
     });
   });
 
-  /* one screen: pick what bothers you, swipe what we watch for it */
-  var rail=$('rail'),dots=$('dots'),more=$('more'),chips=[].slice.call($('chips').children);
-  var byKey={};[].slice.call(rail.children).forEach(function(c){byKey[c.getAttribute('data-k')]=c});
-  var shown=[];
+  /* swipe: one drawing for each thing we watch */
+  var rail=$('rail'),dots=$('dots'),shown=[].slice.call(rail.children);
+  dots.innerHTML=new Array(shown.length+1).join('<i></i>');
   function mark(i){shown.forEach(function(c,j){c.classList.toggle('on',i===j)});[].forEach.call(dots.children,function(d,j){d.classList.toggle('on',i===j)})}
-  function pick(chip){
-    chips.forEach(function(x){x.setAttribute('aria-pressed',x===chip)});
-    Object.keys(byKey).forEach(function(k){byKey[k].hidden=true;byKey[k].classList.remove('on')});
-    shown=chip.getAttribute('data-show').split(' ').map(function(k){var c=byKey[k];c.hidden=false;rail.appendChild(c);return c});
-    dots.innerHTML=new Array(shown.length+1).join('<i></i>');
-    more.setAttribute('data-open',chip.getAttribute('data-sheet'));
-    rail.scrollLeft=0;mark(0);
-  }
-  chips.forEach(function(x){x.addEventListener('click',function(){pick(x)})});
-  pick(chips[0]);
+  mark(0);
   var rt;rail.addEventListener('scroll',function(){clearTimeout(rt);rt=setTimeout(function(){
     var mid=rail.getBoundingClientRect().left+rail.clientWidth/2,best=0,d=1e9;
     shown.forEach(function(c,i){var r=c.getBoundingClientRect(),x=Math.abs(r.left+r.width/2-mid);if(x<d){d=x;best=i}});
