@@ -187,8 +187,8 @@ h3{font-size:1.2rem;letter-spacing:-.012em;font-weight:500}
 .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 24%}
 .photo::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,0) 24%,rgba(0,0,0,0) 62%,#000)}
 .bio{position:relative;margin-top:-20px;padding:0 var(--pad) calc(clamp(10px,2vh,22px) + var(--sab))}
-.bio blockquote{font-size:clamp(1.6rem,min(8vw,4.3vh),2.6rem);letter-spacing:-.03em;line-height:1.04;margin-bottom:clamp(8px,1.4vh,16px)}
-.bio h3{font-size:1.05rem}
+.bio h3{font-weight:400;font-size:clamp(1.6rem,min(8vw,4.3vh),2.6rem);letter-spacing:-.03em;line-height:1.04;margin-bottom:clamp(8px,1.4vh,16px)}
+.bio blockquote{font-size:1.05rem;font-weight:500;line-height:1.25}
 .cv{margin-top:8px;font-size:.9em;color:var(--mu)}
 .cv li{padding:clamp(3px,.8vh,10px) 0;border-top:1px solid var(--ln);line-height:1.28}
 
@@ -277,7 +277,7 @@ html:not(.js) .x,html:not(.js) .menubtn,html:not(.js) .seg,html:not(.js) .dots{d
   .bib{padding-top:6px}
   .seg{margin-top:8px}
   .btn{min-height:44px}
-  .bio blockquote{font-size:1.4rem}
+  .bio h3{font-size:1.4rem}
   .menulist a{min-height:44px}
 }
 @media (max-width:899px) and (max-height:520px){
@@ -328,7 +328,7 @@ html:not(.js) .x,html:not(.js) .menubtn,html:not(.js) .seg,html:not(.js) .dots{d
   .photo{height:640px;border-radius:14px;overflow:hidden}
   .photo::after{display:none}
   .bio{margin:0;padding:0;align-self:center}
-  .bio blockquote{font-size:3rem}
+  .bio h3{font-size:3rem}
   .qs li{min-height:76px}
   .last{justify-content:center;gap:32px}
   .last>*{max-width:900px}
@@ -529,8 +529,8 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserve
   <div class="photo"><img src="assets/michaela-660.webp" srcset="assets/michaela-480.webp 480w, assets/michaela-660.webp 660w" sizes="(min-width: 900px) 420px, 100vw" width="660" height="825" alt="Mgr. Michaela Janíčková" fetchpriority="low"></div>
   <div class="bio">
     <p class="k">Kdo tě povede</p>
-    <blockquote>Pohyb bez bolesti a aktivní přístup k léčbě.</blockquote>
     <h3>Mgr. Michaela Janíčková</h3>
+    <blockquote>Pohyb bez bolesti a aktivní přístup k léčbě.</blockquote>
     <ul class="cv">
       <li>Fyzioterapii se věnuji od roku 2018</li>
       <li>Studium: 1. lékařská fakulta UK (Bc.) a FTVS UK (Mgr.)</li>
