@@ -243,6 +243,13 @@ dialog[open]{animation:sheet .28s cubic-bezier(.2,.8,.2,1)}
 html:not(.js) dialog:not(#menu){display:block;position:static;max-height:none;margin:8px auto;border-radius:18px}
 html:not(.js) .x,html:not(.js) .menubtn,html:not(.js) .seg,html:not(.js) .dots{display:none}
 
+/* phones: the page scrolls inside one fixed frame, so Safari's toolbar never resizes it mid-swipe; one screen per swipe */
+@media (max-width:899px) and (min-height:500px) and (prefers-reduced-motion:no-preference){
+  html,body{height:100%;overflow:hidden}
+  main{position:relative;height:100vh;height:100dvh;overflow-x:hidden;overflow-y:auto;scroll-snap-type:y mandatory;scroll-behavior:smooth;overscroll-behavior-y:contain;scrollbar-width:none}
+  main::-webkit-scrollbar{display:none}
+  main>.s{min-height:100%;scroll-snap-align:start;scroll-snap-stop:always}
+}
 /* short screens */
 @media (max-width:899px) and (max-height:700px){
   .wordmark img{width:min(52vw,22vh)}
@@ -622,11 +629,11 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserve
   })});
 
   /* top bar takes the colour of the screen under it; positions are measured only when the layout changes */
-  var bar=document.querySelector('.dock'),secs=all('.s'),tops=[],half=0,cur='';
-  function theme(){var y=scrollY+half,i=tops.length-1;while(i>0&&tops[i]>y)i--;var t=secs[i].getAttribute('data-t')||'dark';if(t!==cur){cur=t;bar.setAttribute('data-t',t)}}
+  var bar=document.querySelector('.dock'),box=$('obsah'),secs=all('.s'),tops=[],half=0,cur='';
+  function theme(){var y=box.scrollTop+scrollY+half,i=tops.length-1;while(i>0&&tops[i]>y)i--;var t=secs[i].getAttribute('data-t')||'dark';if(t!==cur){cur=t;bar.setAttribute('data-t',t)}}
   function measure(){half=bar.offsetHeight/2;tops=secs.map(function(x){return x.offsetTop});theme()}
-  addEventListener('scroll',theme,{passive:true});addEventListener('resize',measure);addEventListener('load',measure);measure();
-  if('ResizeObserver' in window)new ResizeObserver(measure).observe($('obsah'));
+  addEventListener('scroll',theme,{passive:true});box.addEventListener('scroll',theme,{passive:true});addEventListener('resize',measure);addEventListener('load',measure);measure();
+  if('ResizeObserver' in window)new ResizeObserver(measure).observe(box);
 
   if(root.classList.contains('js-move')){
     var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('in',e.isIntersecting)})});
