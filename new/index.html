@@ -18,388 +18,325 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="assets/icon-180.png">
 <link rel="apple-touch-icon" href="assets/icon-180.png">
-<link rel="preload" as="image" href="assets/hero-792.webp" imagesrcset="assets/hero-576.webp 576w, assets/hero-792.webp 792w" imagesizes="(min-width: 900px) 560px, 130vw">
+<link rel="preload" as="image" href="assets/hero-792.webp" imagesrcset="assets/hero-576.webp 576w, assets/hero-792.webp 792w" imagesizes="(min-width: 900px) 100vw, 130vw">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"LocalBusiness","name":"Runec","url":"https://runec.cz/","telephone":"+420603302690","email":"info@runec.cz","image":"https://runec.cz/new/assets/share.jpg","address":{"@type":"PostalAddress","streetAddress":"Ostrovského 253/3","addressLocality":"Praha 5","addressCountry":"CZ"},"sameAs":["https://www.instagram.com/runec.cz/"],"makesOffer":[{"@type":"Offer","name":"Běžecká diagnostika (90 min)","price":"3000","priceCurrency":"CZK"},{"@type":"Offer","name":"Fyzioterapie (60 min)","priceSpecification":{"@type":"UnitPriceSpecification","minPrice":"1300","priceCurrency":"CZK","unitText":"hod"}}]}
 </script>
 <style>
-:root{--ink:#1d1d1f;--mut:#55555a;--soft:#f5f5f7;--line:#d2d2d7;--g:#2b5434;--gl:#a9dcb4;--sat:env(safe-area-inset-top,0px);--bar:56px}
+:root{--ink:#111113;--mut:#55555a;--soft:#f2f2f0;--line:#dcdcd8;--g:#2b5434;--gl:#a9dcb4;--o:#f3af6a;
+  --sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);
+  --dock:calc(64px + var(--sab));--screen:calc(100vh - var(--dock));--pad:max(18px,env(safe-area-inset-left))}
+@supports (height:100svh){:root{--screen:calc(100svh - var(--dock))}}
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
-body{font:18px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
-img{display:block;max-width:100%;height:auto}
-a{color:inherit}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-:focus-visible{outline:3px solid #0071e3;outline-offset:3px}
+body{font:clamp(15px,2.45vh,17px)/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:#000;-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+@supports (height:100svh){body{font-size:clamp(15px,2.45svh,17px)}}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+ul,ol{list-style:none}
+:focus-visible{outline:3px solid #0071e3;outline-offset:2px}
 .skip{position:absolute;left:-999px}
 .skip:focus{left:12px;top:12px;z-index:60;background:#fff;color:#000;padding:10px 14px;border-radius:8px}
-.wrap{max-width:1040px;margin:0 auto;padding-left:max(22px,env(safe-area-inset-left));padding-right:max(22px,env(safe-area-inset-right))}
-h1,h2,h3{line-height:1.1;text-wrap:balance}
-h1{overflow-wrap:normal;font-size:clamp(2.3rem,11.4vw,5.6rem);font-weight:750;letter-spacing:-.04em;line-height:1.02}
-h2{font-size:clamp(2.3rem,10vw,4rem);font-weight:700;letter-spacing:-.03em}
-h3{font-size:1.35rem;font-weight:650;letter-spacing:-.012em;line-height:1.22}
-.eyebrow{font-size:15px;font-weight:650;color:var(--g);margin-bottom:12px}
-.sub{color:var(--mut);font-size:1.15rem;margin-top:16px;max-width:30em;text-wrap:pretty}
-section{padding:96px 0;scroll-margin-top:calc(var(--bar) + var(--sat))}
 
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 28px;border-radius:999px;border:1px solid var(--g);background:var(--g);color:#fff;font-size:17px;font-weight:600;text-decoration:none;transition:transform .2s,background .2s,color .2s}
-.btn:active{transform:scale(.97)}
-.btn.white{background:#fff;border-color:#fff;color:#000}
-.btn.glass{background:rgba(40,40,40,.5);border-color:rgba(255,255,255,.3);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
-.btn.ghost{background:transparent;color:var(--g)}
+h1,h2,h3{line-height:1.08;text-wrap:balance}
+h1{font-size:clamp(2.4rem,11.4vw,5rem);font-weight:800;letter-spacing:-.045em;line-height:.98}
+h2{font-size:clamp(1.8rem,9vw,3rem);font-weight:800;letter-spacing:-.035em}
+h3{font-size:1.12rem;font-weight:700;letter-spacing:-.015em}
+@supports (height:100svh){
+  h1{font-size:clamp(2.1rem,min(11.4vw,8svh),5rem)}
+  h2{font-size:clamp(1.6rem,min(9vw,5.2svh),3rem)}
+}
+.k{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--g);margin-bottom:6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:10px 22px;border-radius:999px;background:var(--g);color:#fff;font-weight:700;font-size:16px;text-align:center}
+.btn.dark{background:#111113}
+.btn.line{background:transparent;color:var(--g);box-shadow:inset 0 0 0 2px var(--g)}
 
-/* header: clear over the photo, frosted white after scrolling */
-.top{position:fixed;left:0;right:0;top:0;z-index:40;padding-top:var(--sat);color:#fff;transition:background .3s,color .3s,box-shadow .3s}
-.top.solid{background:rgba(255,255,255,.82);color:var(--ink);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);box-shadow:0 1px 0 rgba(0,0,0,.08)}
-.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:var(--bar)}
-.logo{position:relative;display:block;width:78px;height:44px;flex:none}
-.logo img{position:absolute;left:0;top:5px;width:78px;transition:opacity .3s}
-.logo .dk,.top.solid .logo .lt{opacity:0}
-.top.solid .logo .dk{opacity:1}
-.tools{display:flex;align-items:center;gap:4px}
-.pill{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
-.pill span{padding:6px 16px;border-radius:999px;background:#fff;color:#000;font-size:15px;font-weight:600;transition:background .3s,color .3s}
-.top.solid .pill span{background:var(--g);color:#fff}
-.top.solid.dim{background:rgba(0,0,0,.94);color:#f5f5f7;box-shadow:0 1px 0 rgba(255,255,255,.1)}
-.top.solid.dim .logo .lt{opacity:1}
-.top.solid.dim .logo .dk{opacity:0}
-.top.solid.dim .pill span{background:#fff;color:#000}
-.top.dim .progress{background:var(--gl)}
-.burger{width:44px;height:44px;position:relative}
-.burger i{position:absolute;left:12px;width:20px;height:2px;border-radius:2px;background:currentColor;top:17px;transition:transform .3s}
-.burger i+i{top:25px}
-.menu-open .burger i{transform:translateY(4px) rotate(45deg)}
-.menu-open .burger i+i{transform:translateY(-4px) rotate(-45deg)}
-.progress{position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--g);transform-origin:0 50%;transform:scaleX(0);opacity:0}
-.top.solid .progress{opacity:1}
-nav.links{display:none}
-.sheet{position:fixed;inset:0;z-index:35;background:#fff;padding:calc(var(--bar) + var(--sat) + 20px) 28px 32px;overflow:auto;visibility:hidden;opacity:0;transform:translateY(-12px);transition:opacity .25s,transform .25s,visibility .25s}
-.menu-open .sheet{visibility:visible;opacity:1;transform:none}
-.sheet a{display:block;padding:10px 0;font-size:1.9rem;font-weight:700;letter-spacing:-.02em;text-decoration:none}
-.menu-open{overflow:hidden}
-.menu-open .top,.menu-open .top.solid.dim{background:#fff;color:var(--ink);box-shadow:none}
-.menu-open .top .logo .lt,.menu-open .top.solid.dim .logo .lt{opacity:0}
-.menu-open .top .logo .dk,.menu-open .top.solid.dim .logo .dk{opacity:1}
-.menu-open .top .pill span,.menu-open .top.solid.dim .pill span{background:var(--g);color:#fff}
+/* one screen per section */
+.s{position:relative;min-height:var(--screen);display:flex;flex-direction:column;background:#fff;
+  padding:calc(var(--sat) + clamp(14px,3.2vh,30px)) var(--pad) clamp(12px,2.2vh,22px)}
+@supports (height:100dvh){.s{min-height:calc(100dvh - var(--dock))}}
+main{padding-bottom:var(--dock)}
+.dark{background:#000;color:#f5f5f7}
+.dark .k{color:var(--gl)}
+.soft{background:var(--soft)}
+.fill{flex:1 0 auto}
 
-/* hero */
-.hero{position:relative;background:#000;color:#fff;padding:0;height:100vh;height:100svh;min-height:620px;max-height:1000px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
-.hero .bg{position:absolute;inset:0 0 30%}
-.hero .bg img{width:100%;height:100%;object-fit:cover;object-position:50% 38%}
-.hero .bg::after{content:"";position:absolute;inset:-1px;background:linear-gradient(rgba(0,0,0,.55) 0,rgba(0,0,0,.05) 24%,rgba(0,0,0,0) 55%,rgba(0,0,0,.72) 82%,#000 100%)}
-.hero .copy{position:relative;z-index:1;width:100%;padding:0 22px calc(26px + env(safe-area-inset-bottom,0px))}
-.hero .eyebrow{color:var(--gl)}
-.hero p.lede{margin-top:14px;font-size:1.12rem;color:#e8e8ed;max-width:24em}
-.cta{display:flex;flex-direction:column;gap:10px;margin-top:22px}
+/* 1 hero */
+.hero{justify-content:space-between;background:#000;color:#fff;overflow:hidden}
+.bgimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero .bgimg{object-position:50% 40%;top:-13%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,0) 26%,rgba(0,0,0,0) 44%,rgba(0,0,0,.84) 76%,#000 86%)}
+.hero>*:not(.bgimg){position:relative;z-index:1}
+.brand img{height:40px;width:auto}
+.hero .k{color:var(--o)}
 .hero h1 span{display:block}
+.hero p.lede{margin-top:clamp(8px,1.6vh,14px);color:#e8e8ed;font-size:1.08rem;max-width:22em}
+.heromore{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:clamp(10px,2vh,20px);border-top:1px solid rgba(255,255,255,.25);padding-top:6px}
+.heromore span{font-weight:700}
+.heromore a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:var(--gl)}
 
-/* statement that lights up while scrolling */
-.say p{font-size:clamp(1.75rem,7.4vw,3rem);font-weight:700;letter-spacing:-.025em;line-height:1.24;max-width:19em;margin:0 auto}
-.say .w{transition:color .25s}
-.js-move .say .w{color:#c9c9ce}
-.js-move .say .w.lit{color:var(--ink)}
+/* 2 why */
+.why{justify-content:space-between;background:#000;color:#fff;overflow:hidden}
+.why .bgimg{object-position:50% 50%;top:18%;height:82%}
+.why::after{content:"";position:absolute;inset:0;background:linear-gradient(#000 0,#000 19%,rgba(0,0,0,.5) 33%,rgba(0,0,0,0) 52%,rgba(0,0,0,0) 66%,rgba(0,0,0,.9))}
+.why>*:not(picture){position:relative;z-index:1}
+.why h2{font-size:clamp(1.8rem,min(9.4vw,5.4vh),3.6rem);line-height:1.04;max-width:12em}
+.why p{font-size:clamp(1.1rem,2.9vh,1.35rem);font-weight:600;line-height:1.35;max-width:22em;border-left:4px solid var(--o);padding-left:14px}
 
-/* video analysis: one compact, tappable screen */
-.story{background:#000;color:#f5f5f7;padding:72px 0}
-.story .eyebrow{color:var(--gl)}
-.story .head{text-align:center}
-.story h2{font-size:clamp(2rem,8.6vw,3.4rem)}
-.stage{max-width:520px;margin:26px auto 0;padding:0 16px}
-.viz{position:relative;aspect-ratio:1;border-radius:24px;overflow:hidden;background:#2a1f0c}
-.viz svg{display:block;width:100%;height:100%}
-.zoom{transform-origin:0 0;transition:transform .7s cubic-bezier(.3,.7,.2,1)}
-.part{fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;opacity:.45;transition:opacity .4s,stroke .4s,stroke-width .4s}
-.dot{fill:#fff;stroke:var(--g);stroke-width:2.5}
-.halo{fill:rgba(169,220,180,.35);stroke:var(--gl);stroke-width:4;opacity:0;transform-box:fill-box;transform-origin:center}
-[data-step="0"] .f-foot,[data-step="1"] .f-legs,[data-step="2"] .f-body,[data-step="3"] .f-legs,[data-step="3"] .f-foot{opacity:1;stroke:var(--gl);stroke-width:5}
-[data-step="4"] .halo{opacity:1}
-.js-move [data-step="4"] .halo{animation:breathe 2.4s ease-in-out infinite}
-.js-move [data-step="3"] .part{stroke-dasharray:14 9;animation:march .9s linear infinite}
-@keyframes breathe{50%{transform:scale(1.3);opacity:.6}}
-@keyframes march{to{stroke-dashoffset:-23}}
-.tabs{display:none;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;margin-top:12px;padding:3px;border-radius:14px;background:#1c1c1e}
-.tabs button{position:relative;min-height:46px;border-radius:11px;font-size:clamp(12px,3.4vw,15px);font-weight:600;color:#c7c7cc;overflow:hidden;white-space:nowrap}
-.tabs button[aria-selected="true"]{background:#3a3a3c;color:#fff}
-.tabs button::after{content:"";position:absolute;left:8px;right:8px;bottom:4px;height:2px;border-radius:2px;background:var(--gl);transform:scaleX(0);transform-origin:0 50%}
-.auto .tabs button[aria-selected="true"]::after{animation:fill 4s linear forwards}
-@keyframes fill{to{transform:scaleX(1)}}
-.js .tabs{display:grid}
-.caps{list-style:none;text-align:center}
-.caps li{padding:18px 8px 0}
-.caps p{color:#c7c7cc;margin-top:6px}
-.js .caps{display:grid}
-.js .caps li{grid-area:1/1;visibility:hidden;opacity:0;transition:opacity .3s}
-.js .caps li.on{visibility:visible;opacity:1}
+/* 3 video: swipe cards, one drawing each */
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:2px;padding:3px;border-radius:14px;background:#e4e4e0}
+.seg button{min-height:44px;border-radius:11px;font-weight:600;font-size:clamp(12.5px,3.5vw,15px);white-space:nowrap}
+.seg button[aria-selected="true"]{background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.14)}
+.dark .seg{background:#1c1c1e;color:#c7c7cc}
+.dark .seg button[aria-selected="true"]{background:var(--g);color:#fff;box-shadow:none}
+#video .seg{margin-top:clamp(10px,2vh,18px)}
+html:not(.js) .seg{display:none}
+.rail{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:10px calc(-1 * var(--pad)) 0;padding:0 var(--pad);scrollbar-width:none;overscroll-behavior-x:contain}
+.rail::-webkit-scrollbar{display:none}
+.card{flex:0 0 90%;scroll-snap-align:center;display:flex;flex-direction:column;background:#141416;border-radius:24px;overflow:hidden}
+.art{position:relative;flex:1 1 0;min-height:170px}
+.art svg{position:absolute;left:8px;top:8px;width:calc(100% - 16px);height:calc(100% - 16px)}
+.card div.txt{padding:0 18px clamp(12px,2.2vh,22px);text-align:center}
+.card p{color:#b9b9bf;margin-top:4px}
+.art text{fill:#8e8e93;font-size:15px;font-weight:600}
+.ln{fill:none;stroke:#e8e8ed;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
+.thin{fill:none;stroke:#8e8e93;stroke-width:2;stroke-linecap:round}
+.dash{stroke-dasharray:6 7}
+.acc{fill:none;stroke:var(--o);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.jt{fill:#141416;stroke:var(--gl);stroke-width:5}
+.gfill{fill:var(--gl)}
+.ofill{fill:var(--o)}
+.js-move .card.on .step{animation:beat 1.8s ease-in-out infinite;animation-delay:calc(var(--i) * .3s)}
+@keyframes beat{0%,100%{fill:#3a3a3e}12%{fill:var(--o)}30%{fill:#3a3a3e}}
+.step{fill:var(--gl)}
+.js-move .step{fill:#3a3a3e}
+.js-move .card.on .lung{animation:breathe 4.8s ease-in-out infinite;transform-origin:150px 122px}
+@keyframes breathe{50%{transform:scale(1.18)}}
+.js-move .card.on .acc.march{stroke-dasharray:10 9;animation:march 1s linear infinite}
+@keyframes march{to{stroke-dashoffset:-19}}
 
-/* what bothers you */
-.hurt{background:var(--soft);text-align:center}
-.chips{display:none;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:620px;margin:30px auto 0}
-.js .chips{display:grid}
-.chips button{min-height:54px;padding:6px 4px;border-radius:16px;background:#fff;border:2px solid transparent;font-size:clamp(14px,4vw,17px);font-weight:600;line-height:1.2;transition:background .2s,color .2s,border-color .2s}
-.chips button[aria-pressed="true"]{background:var(--g);color:#fff}
-.result{max-width:620px;margin:10px auto 0;background:#fff;border-radius:28px;overflow:hidden;text-align:left}
-.map{display:none;background:#0d1a11;padding:8px 0}
-.js .map{display:block}
-.map svg{display:block;width:100%;height:170px}
-.bone{fill:none;stroke:#56705d;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;transition:stroke .3s}
-.joint{fill:#0d1a11;stroke:#7f9a86;stroke-width:2.5}
-.spot{transition:opacity .3s;opacity:0}
-.spot circle{fill:var(--gl)}
-.spot .ring{fill:none;stroke:var(--gl);stroke-width:2;transform-box:fill-box;transform-origin:center}
-.js-move .spot .ring{animation:ping 1.8s ease-out infinite}
-@keyframes ping{from{transform:scale(.6);opacity:1}to{transform:scale(1.9);opacity:0}}
-[data-area="0"] .s0,[data-area="1"] .s1,[data-area="2"] .s2,[data-area="3"] .s3,[data-area="4"] .s4{opacity:1}
-[data-area="5"] .bone{stroke:var(--gl)}
-.panel{padding:18px 20px 4px}
-.panel h3{font-size:1.25rem}
-.panel ol{list-style:none;counter-reset:f;margin-top:8px;font-size:16px}
-.panel li{counter-increment:f;display:grid;grid-template-columns:34px minmax(0,1fr);align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line)}
-.panel li::before{content:counter(f);width:28px;height:28px;border-radius:50%;background:#e6efe8;color:var(--g);font-size:14px;font-weight:700;display:grid;place-items:center}
-.js .panel[hidden]{display:none}
-.result .foot{padding:8px 20px 18px}
-.result .foot .btn{width:100%}
-.ready li::before{content:"";position:absolute;left:5px;width:7px;height:13px;border:solid var(--g);border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
-.small{font-size:14px;color:var(--mut);margin-top:12px;text-align:center}
+/* 4 problems: big tap targets, answer in a bottom sheet */
+.lead{color:var(--mut);margin-top:6px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:minmax(72px,1fr);gap:8px;margin-top:clamp(10px,2.2vh,22px)}
+.tiles button{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;text-align:left;background:#fff;border-radius:22px;padding:14px 16px;font-size:clamp(1.05rem,4.9vw,1.35rem);font-weight:750;letter-spacing:-.02em;line-height:1.15}
+.tiles button::before{content:"+";align-self:flex-end;width:30px;height:30px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-size:21px;font-weight:400;line-height:1;color:var(--g)}
+.tiles button.alt{background:var(--g);color:#fff}
+.tiles button.alt::before{background:rgba(255,255,255,.18);color:#fff}
 
-/* who it is for */
-.cards{display:grid;gap:12px;margin-top:40px;list-style:none}
-.cards li{border-radius:26px;background:var(--soft);padding:28px 24px}
-.cards p{color:var(--mut);margin-top:8px}
+/* bottom sheets */
+dialog{border:0;padding:0;width:100%;max-width:560px;max-height:88vh;margin:auto auto 0;border-radius:26px 26px 0 0;background:#fff;color:var(--ink);overflow:auto;overscroll-behavior:contain}
+@supports (height:100dvh){dialog{max-height:88dvh}}
+dialog::backdrop{background:rgba(0,0,0,.55)}
+dialog[open]{animation:sheet .28s cubic-bezier(.2,.8,.2,1)}
+@keyframes sheet{from{transform:translateY(40%);opacity:.4}}
+.sh{padding:12px 22px calc(20px + var(--sab))}
+.sh::before{content:"";display:block;width:40px;height:5px;border-radius:5px;background:var(--line);margin:0 auto 10px}
+.shhead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.shhead h3{font-size:1.35rem;padding-top:8px}
+.x{flex:none;width:44px;height:44px;border-radius:50%;background:var(--soft);font-size:24px;line-height:1}
+.sh ol{counter-reset:n;margin:12px 0 16px}
+.sh ol li{counter-increment:n;display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.sh ol li::before{content:counter(n);width:28px;height:28px;border-radius:50%;background:var(--o);display:grid;place-items:center;font-weight:800;font-size:14px}
+.sh .btn{width:100%}
+.small{font-size:13px;color:var(--mut);margin-top:10px;text-align:center;line-height:1.4}
+.sh p.ans{margin:14px 0 8px;font-size:1.08rem;line-height:1.55}
+html:not(.js) dialog:not(#menu){display:block;position:static;max-height:none;margin:8px auto;border-radius:18px;color:var(--ink)}
+html:not(.js) .x,html:not(.js) .menubtn{display:none}
 
-/* 90 minutes */
-.flow{background:var(--soft)}
-.line{list-style:none;position:relative;max-width:640px;margin:48px auto 0}
-.line::before,.line::after{content:"";position:absolute;left:34px;top:10px;bottom:10px;width:3px;border-radius:3px;background:var(--line)}
-.line::after{background:var(--g);transform-origin:50% 0;transform:scaleY(var(--fill,1))}
-.line li{position:relative;z-index:1;display:grid;grid-template-columns:72px minmax(0,1fr);gap:18px;padding:16px 0}
-.line time{width:72px;height:72px;border-radius:50%;background:#fff;border:3px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:1.45rem;font-weight:700;letter-spacing:-.03em;line-height:1;transition:border-color .3s,background .3s,color .3s}
-.line time small{font-size:12px;font-weight:600;letter-spacing:0;margin-top:2px}
-.js-move .line li.lit time,.line time{border-color:var(--g)}
-.js-move .line time{border-color:var(--line)}
-.js-move .line li.lit time{background:var(--g);color:#fff}
-.line p{color:var(--mut);margin-top:4px}
-.line h3{padding-top:8px}
+/* 5 who: three full-width colour bands */
+.who{padding-left:0;padding-right:0;padding-bottom:0}
+.who header{padding:0 var(--pad) clamp(10px,2.2vh,22px)}
+.bands{display:flex;flex-direction:column}
+.bands li{flex:1 0 auto;display:grid;grid-template-columns:minmax(0,1fr) 52px;align-items:center;gap:14px;padding:clamp(10px,2vh,24px) var(--pad)}
+.bands h3{font-size:clamp(1.25rem,min(6.6vw,3.6vh),1.9rem);letter-spacing:-.025em}
+.bands p{margin-top:4px;line-height:1.35}
+.bands svg{width:52px;height:52px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.b1{background:var(--g);color:#fff}
+.b2{background:var(--o);color:var(--ink)}
+.b3{background:var(--ink);color:#fff}
 
-/* take home */
-.take{background:#000;color:#f5f5f7;text-align:center}
-.take .eyebrow{color:var(--gl)}
-.bento{list-style:none;display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-top:44px;text-align:left}
-.bento li{background:#1c1c1e;border-radius:26px;padding:28px 24px}
-.bento p{color:#c7c7cc;margin-top:8px}
-.bento .hi{background:var(--g)}
-.bento .hi h3{font-size:clamp(1.45rem,7.4vw,2rem)}
-.bento .hi p{color:#e3ece4}
+/* 6 timeline drawn to scale */
+.tl{display:flex;flex-direction:column;gap:3px;margin-top:clamp(10px,2.2vh,22px)}
+.tl li{flex:var(--m) 0 auto;display:grid;grid-template-columns:38px 8px minmax(0,1fr);gap:12px}
+.tl time{font-size:13px;font-weight:700;color:var(--mut);font-variant-numeric:tabular-nums;text-align:right;line-height:1.2;padding-top:3px}
+.tl i{border-radius:8px;background:var(--g);opacity:var(--a,1)}
+.tl li.main i{background:var(--o)}
+.tl h3{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:clamp(1rem,2.5vh,1.2rem)}
+.tl h3 small{font-size:12px;font-weight:700;color:var(--g);white-space:nowrap}
+.tl p{color:var(--mut);font-size:.92em;line-height:1.3;padding-bottom:4px}
+.tl li.end{flex:none}
+.tl li.end span{font-weight:700;font-size:13px;color:var(--g);grid-column:3}
 
-/* prepare */
-.ready{list-style:none;max-width:680px;margin:40px auto 0}
-.ready li{position:relative;padding:20px 0 20px 36px;border-top:1px solid var(--line)}
-.ready li::before{top:27px}
-.ready b{display:block}
-.ready span{color:var(--mut)}
+/* 7 the take-home sheet */
+.doc{display:flex;flex-direction:column;background:#fff;color:var(--ink);border-radius:20px;margin-top:clamp(10px,2.2vh,22px);padding:0 16px 4px;clip-path:polygon(0 0,calc(100% - 26px) 0,100% 26px,100% 100%,0 100%)}
+.docbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:clamp(8px,1.6vh,16px) 22px clamp(6px,1.2vh,12px) 0;border-bottom:3px solid var(--ink)}
+.docbar img{height:28px;width:auto}
+.docbar span{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.doc ul{flex:1;display:flex;flex-direction:column}
+.doc li{flex:1 0 auto;display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;align-content:center;padding:clamp(4px,.9vh,12px) 0;border-top:1px solid var(--line)}
+.doc li:first-child{border-top:0}
+.doc li svg{width:22px;height:22px;fill:none;stroke:var(--g);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;margin-top:1px}
+.doc h3{font-size:clamp(.98rem,2.3vh,1.12rem)}
+.doc p{color:var(--mut);font-size:.9em;line-height:1.32;margin-top:1px}
 
-/* price */
-.price-sec{background:var(--soft);text-align:center}
-.prices{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-top:44px;text-align:left}
-.price{display:flex;flex-direction:column;background:#fff;border-radius:28px;padding:30px 24px}
-.dur{color:var(--mut);margin-top:2px}
-.amount{font-size:clamp(2.9rem,13vw,3.6rem);font-weight:750;letter-spacing:-.04em;line-height:1.1;margin:16px 0 4px}
-.amount small{font-size:1.1rem;font-weight:600;letter-spacing:0;color:var(--mut)}
-.price ul{list-style:none;margin:14px 0 26px}
-.price li{padding:12px 0;border-top:1px solid var(--line)}
-.price .btn{margin-top:auto}
-.gift{margin-top:8px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;font-size:16px}
-.gift a{display:inline-flex;align-items:center;min-height:44px;color:var(--g);font-weight:600}
+/* 8 prepare */
+.kit{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:auto;gap:8px;margin-top:clamp(10px,2.2vh,22px)}
+.kit li{display:flex;flex-direction:column;justify-content:flex-end;background:#fff;border-radius:22px;padding:clamp(8px,1.4vh,18px) 12px}
+.kit svg{width:clamp(26px,4.6vh,56px);height:clamp(26px,4.6vh,56px);fill:none;stroke:var(--g);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;margin-bottom:auto}
+.kit h3{margin-top:5px}
+.kit p{color:var(--mut);font-size:.9em;line-height:1.32;margin-top:3px}
+.policy{flex:none;margin-top:8px;border-radius:18px;background:var(--o);padding:clamp(8px,1.4vh,14px) 16px;line-height:1.3;font-size:.95em}
+.policy b{display:block}
+
+/* 9 price as a race bib */
+.pay{background:var(--g);color:#fff}
+.pay .k{color:var(--gl)}
+.pay .seg{margin-top:clamp(10px,2vh,18px);background:rgba(0,0,0,.28)}
+.pay .seg button[aria-selected="true"]{background:#fff;color:var(--ink)}
+.bibs{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.bib{position:relative;flex:1 0 auto;display:flex;flex-direction:column;justify-content:space-between;background:#fff;color:var(--ink);border-radius:18px;padding:clamp(14px,2.4vh,26px) 20px clamp(10px,1.8vh,20px);text-align:center}
+.js .bib.off{display:none}
+.bib::before{content:"";position:absolute;inset:9px 10px auto;height:12px;background:radial-gradient(circle,var(--g) 5px,transparent 6px) left/12px 12px no-repeat,radial-gradient(circle,var(--g) 5px,transparent 6px) right/12px 12px no-repeat}
+.bib h3{font-size:clamp(1rem,2.5vh,1.2rem);padding:0 18px}
+.bib .dur{color:var(--mut);font-size:14px}
+.amount{font-size:clamp(3.2rem,min(19vw,9.4vh),5.6rem);font-weight:850;letter-spacing:-.055em;line-height:1;margin:clamp(2px,.8vh,10px) 0;white-space:nowrap;font-variant-numeric:tabular-nums}
+.amount small{font-size:1rem;font-weight:700;letter-spacing:0;color:var(--mut)}
+.bib ul{text-align:left;border-top:3px solid var(--ink);margin-bottom:clamp(6px,1.4vh,14px)}
+.bib li{padding:clamp(3px,.8vh,9px) 0;border-bottom:1px solid var(--line);line-height:1.3;font-size:.95em}
+.bib .btn{width:100%}
+.gift{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;font-size:15px;margin-top:2px}
+.gift a{display:inline-flex;align-items:center;min-height:44px;color:var(--g);font-weight:700}
 .gift span{color:var(--mut);user-select:all}
 
-/* person */
-.person{display:grid;gap:32px}
-.person img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:28px;background:#8a9460}
-.person blockquote{font-size:clamp(1.8rem,7vw,2.6rem);font-weight:700;letter-spacing:-.025em;line-height:1.18;margin-bottom:18px}
-.cv{list-style:none;margin-top:14px}
-.cv li{padding:14px 0;border-top:1px solid var(--line)}
+/* 10 person */
+.person{padding:0}
+.photo{position:relative;flex:1 1 0;min-height:170px}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 24%}
+.bio{position:relative;margin-top:-24px;border-radius:26px 26px 0 0;background:#fff;padding:clamp(14px,2.4vh,26px) var(--pad) clamp(8px,1.6vh,20px)}
+.bio blockquote{font-size:clamp(1.35rem,min(6.4vw,3.6vh),2rem);font-weight:800;letter-spacing:-.03em;line-height:1.12;margin-bottom:clamp(6px,1.2vh,14px)}
+.cv{margin-top:6px;font-size:.92em}
+.cv li{padding:clamp(3px,.8vh,10px) 0;border-top:1px solid var(--line);line-height:1.3}
 
-.faq-sec{background:var(--soft)}
-.faq{max-width:760px;margin:40px auto 0;display:grid;gap:10px}
-details{background:#fff;border-radius:18px;padding:0 22px}
-summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:68px;padding:14px 0;font-weight:650}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";color:var(--g);font-size:28px;font-weight:300;line-height:1;transition:transform .2s}
-details[open] summary::after{transform:rotate(45deg)}
-details p{color:var(--mut);padding:0 0 22px}
+/* 11 questions */
+.qs{display:flex;flex-direction:column;margin-top:clamp(10px,2.2vh,22px)}
+.qs li{flex:1 0 auto;display:flex;border-top:2px solid var(--ink)}
+.qs li:last-child{border-bottom:2px solid var(--ink)}
+.qs button{flex:1;display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:52px;text-align:left;font-size:clamp(1.02rem,4.6vw,1.25rem);font-weight:700;letter-spacing:-.015em;line-height:1.25}
+.qs button::after{content:"→";font-weight:500;color:var(--g)}
 
-.end{background:#000;color:#fff;text-align:center;padding-bottom:40px}
-.end .cta{align-items:center}
-.end .cta .btn{width:100%;max-width:340px}
-.contact{list-style:none;margin:72px auto 0;max-width:620px;text-align:left}
-.contact a{display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:62px;padding:12px 0;border-top:1px solid #2c2c2e;text-decoration:none}
-.contact span{color:#a1a1a6;font-size:16px}
-.contact b{font-weight:600;text-align:right}
-footer{background:#000;color:#86868b;font-size:14px;text-align:center;padding:10px 0 calc(30px + env(safe-area-inset-bottom,0px))}
+/* 12 contact */
+.last{background:var(--o);color:var(--ink);justify-content:space-between;gap:10px}
+.last h2{font-size:clamp(1.9rem,min(10vw,5.8vh),3.4rem)}
+.last .btn{width:100%}
+.ways{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:8px}
+.ways a{display:flex;flex-direction:column;justify-content:space-between;gap:6px;min-height:clamp(72px,13vh,120px);background:#fff;border-radius:20px;padding:12px 14px;line-height:1.25}
+.ways span{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.ways b{font-size:clamp(14px,3.9vw,16px)}
+.copy{font-size:13px;text-align:center}
 
-.js-move .rise{opacity:0;transform:translateY(36px);transition:opacity .7s,transform .7s cubic-bezier(.2,.7,.2,1)}
-.js-move .rise.in{opacity:1;transform:none}
-.js-move .hero .bg{overflow:hidden}
-.js-move .hero .bg img{animation:settle 2.4s cubic-bezier(.2,.7,.2,1) both}
-.js-move .hero .copy>*,.js-move .hero h1 span{animation:up .9s cubic-bezier(.2,.7,.2,1) both}
-.js-move .hero .copy>h1{animation:none}
-.js-move .hero h1 span:nth-child(2){animation-delay:.12s}
-.js-move .hero h1 span:nth-child(3){animation-delay:.24s}
-.js-move .hero .lede{animation-delay:.36s}
-.js-move .hero .cta{animation-delay:.48s}
-@keyframes settle{from{transform:scale(1.14)}to{transform:scale(1)}}
-@keyframes up{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+/* bottom dock: thumb reach */
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:30;height:var(--dock);padding:0 max(14px,env(safe-area-inset-right)) var(--sab) max(14px,env(safe-area-inset-left));display:flex;align-items:center;gap:12px;background:#fff;color:var(--ink);border-top:1px solid var(--line)}
+.dock .home{display:flex;align-items:center;min-height:44px}
+.dock .home img{height:32px;width:auto}
+.dock .btn{margin-left:auto;min-height:46px;padding:8px 20px}
+.menubtn{width:46px;height:46px;border-radius:50%;background:var(--soft);display:grid;place-items:center}
+.menubtn svg{width:20px;height:20px;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+#progress{position:absolute;left:0;top:-1px;height:3px;width:100%;background:var(--g);transform-origin:0 50%;transform:scaleX(0)}
+.menulist{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.menulist a{display:flex;align-items:flex-end;min-height:64px;padding:12px 14px;border-radius:16px;background:var(--soft);font-weight:700;line-height:1.2}
 
-@media (min-width:640px){
-  .cta{flex-direction:row;flex-wrap:wrap}
-  .end .cta{justify-content:center}
-  .end .cta .btn{width:auto}
-  .cards{grid-template-columns:repeat(3,1fr)}
-  .bento{grid-template-columns:1fr 1fr}
-  .bento .hi{grid-column:1/-1}
-  .prices{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .person{grid-template-columns:2fr 3fr;align-items:center;gap:56px}
-}
-@media (min-width:900px){
-  nav.links{display:flex;gap:30px;margin-left:auto;margin-right:18px}
-  nav.links a{display:flex;align-items:center;height:44px;font-size:14px;text-decoration:none;opacity:.85}
-  nav.links a:hover{opacity:1}
-  .burger{display:none}
-  section{padding:140px 0}
-  .hero{justify-content:center;min-height:680px}
-  .hero .bg{left:auto;right:max(32px,calc(50% - 600px));top:calc(var(--bar) + 32px);bottom:32px;width:min(560px,44vw);border-radius:30px;overflow:hidden}
-  .hero .bg::after{display:none}
-  .hero .copy{max-width:1200px;margin:0 auto;padding:var(--bar) 48px 0}
-  .hero .copy>*{max-width:50%}
-  h1{font-size:clamp(3rem,5.4vw,4.5rem)}
-  .stage{max-width:1040px;display:grid;grid-template-columns:minmax(0,480px) minmax(0,1fr);grid-template-rows:auto auto;column-gap:56px;align-content:center;align-items:center;padding:0 22px}
-  .stage .viz{grid-row:1/3}
-  .stage .tabs{align-self:end}
-  .stage .caps{align-self:start;text-align:left}
-  .stage .caps h3{font-size:2.4rem}
-  .chips{grid-template-columns:repeat(6,minmax(0,1fr));max-width:860px}
-  .chips button{font-size:15px}
-  .result{max-width:860px;display:grid;grid-template-columns:320px minmax(0,1fr)}
-  .map{grid-row:1/3;display:flex;align-items:center}
-  .map svg{height:300px}
-}
-.ptabs{display:none}
-.copy-end{margin-top:36px;font-size:14px;color:#86868b}
-
-/* phones: every section fits the visible screen (svh = height with the browser bars showing) */
+/* phones: each swipe lands on one screen */
 @media (max-width:899px) and (min-height:500px){
-  :root{--bar:52px;--screen:calc(100vh - var(--bar) - var(--sat))}
-  @supports (height:100svh){:root{--screen:calc(100svh - var(--bar) - var(--sat))}}
-  body{font-size:clamp(15px,2.45svh,17px);line-height:1.45}
-  main>section{min-height:var(--screen);padding:clamp(10px,2.2svh,28px) 0;display:flex;flex-direction:column;justify-content:center}
-  main>section>.wrap{width:100%;padding-left:18px;padding-right:18px}
-  h2,.story h2{font-size:clamp(1.55rem,min(8.4vw,4.7svh),2.3rem)}
-  h3{font-size:clamp(1.02rem,2.6svh,1.25rem)}
-  .eyebrow{font-size:13px;margin-bottom:clamp(2px,.8svh,8px)}
-  .sub{font-size:clamp(.95rem,2.4svh,1.1rem);margin-top:clamp(4px,1svh,12px)}
-  .btn{min-height:48px;padding:8px 20px;font-size:16px}
-
-  .hero{height:100vh;height:100svh;min-height:0;max-height:none;padding:0;justify-content:flex-end}
-  .hero .copy{padding:0 18px calc(clamp(14px,3svh,28px) + env(safe-area-inset-bottom,0px))}
-  .hero h1{font-size:clamp(2rem,min(11.4vw,6.4svh),3.4rem)}
-  .hero p.lede{margin-top:clamp(6px,1.4svh,14px);font-size:clamp(.95rem,2.4svh,1.1rem)}
-  .hero .cta{flex-direction:row;flex-wrap:nowrap;gap:8px;margin-top:clamp(10px,2.4svh,22px)}
-  .hero .cta .btn{flex:1;padding:8px 10px;font-size:15px;white-space:nowrap}
-
-  .say p{font-size:clamp(1.5rem,min(7.4vw,4.4svh),2.4rem)}
-
-  .story>.head{padding-left:18px;padding-right:18px}
-  .stage{flex:1 1 0;display:flex;flex-direction:column;width:100%;margin:clamp(8px,1.8svh,20px) auto 0;padding:0 16px}
-  .viz{flex:1 1 0;min-height:150px;aspect-ratio:auto}
-  .viz svg{position:absolute;inset:0}
-  .tabs{margin-top:8px}
-  .tabs button{min-height:44px}
-  .caps li{padding:clamp(6px,1.4svh,16px) 4px 0}
-  .caps p{margin-top:2px}
-
-  .hurt>.wrap{flex:1 1 0;display:flex;flex-direction:column}
-  .hurt .sub{display:none}
-  .chips{margin-top:clamp(8px,1.6svh,20px);gap:6px;width:100%}
-  .chips button{min-height:44px;border-radius:13px;font-size:clamp(13px,3.7vw,16px)}
-  .result{flex:1 1 0;width:100%;display:flex;flex-direction:column;margin-top:8px;border-radius:22px}
-  .js .map{flex:1 1 0;min-height:0;position:relative;padding:0}
-  .map svg{position:absolute;inset:6px 0;width:100%;height:calc(100% - 12px)}
-  .js #panels{flex:none}
-  .panel{padding:clamp(8px,1.6svh,18px) 16px 0}
-  .panel h3{font-size:clamp(1rem,2.6svh,1.2rem)}
-  .panel ol{margin-top:clamp(3px,.8svh,8px);font-size:clamp(14px,2.2svh,16px)}
-  .panel li{grid-template-columns:24px minmax(0,1fr);padding:clamp(3px,.8svh,9px) 0;line-height:1.3}
-  .panel li::before{width:22px;height:22px;font-size:12px}
-  .panel+.panel{margin-top:0}
-  .result .foot{padding:clamp(6px,1.2svh,10px) 16px clamp(8px,1.4svh,16px)}
-  .result .foot .btn{min-height:44px}
-  .small{font-size:12px;line-height:1.35;margin-top:clamp(4px,.8svh,10px)}
-
-  .cards{margin-top:clamp(12px,2.6svh,32px);gap:8px}
-  .cards li{border-radius:20px;padding:clamp(12px,2.4svh,24px) 18px}
-  .cards p{margin-top:4px}
-
-  .line{margin-top:clamp(8px,2svh,28px)}
-  .line::before,.line::after{left:24px}
-  .line li{grid-template-columns:52px minmax(0,1fr);gap:14px;padding:clamp(4px,1.1svh,13px) 0;align-items:center}
-  .line time{width:52px;height:52px;font-size:1.15rem;border-width:2px}
-  .line time small{font-size:10px;margin-top:1px}
-  .line h3{padding-top:0}
-  .line p{margin-top:0;line-height:1.35;font-size:clamp(14px,2.2svh,16px)}
-
-  .bento{margin-top:clamp(8px,2svh,24px);gap:clamp(5px,.9svh,10px)}
-  .bento li{border-radius:16px;padding:clamp(7px,1.5svh,18px) 16px}
-  .bento h3,.bento .hi h3{font-size:clamp(1rem,2.5svh,1.2rem)}
-  .bento p{margin-top:1px;font-size:clamp(13.5px,2.15svh,15.5px);line-height:1.35}
-
-  .ready{margin-top:clamp(8px,2svh,28px)}
-  .ready li{padding:clamp(6px,1.5svh,18px) 0 clamp(6px,1.5svh,18px) 30px;line-height:1.4}
-  .ready li::before{top:clamp(10px,2svh,24px)}
-
-  .js .ptabs{display:grid;grid-template-columns:1fr 1fr;gap:3px;padding:3px;border-radius:14px;background:#e3e3e8;margin-top:clamp(8px,2svh,24px)}
-  .ptabs button{min-height:44px;border-radius:11px;font-weight:600;font-size:15px}
-  .ptabs button[aria-selected="true"]{background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.12)}
-  .prices{margin-top:10px;gap:10px}
-  .js .price.off{display:none}
-  .price{border-radius:22px;padding:clamp(12px,2.2svh,24px) 18px}
-  .dur{margin-top:0;font-size:14px}
-  .amount{font-size:clamp(2.1rem,6.4svh,3.2rem);margin:clamp(4px,1svh,14px) 0 0}
-  .price ul{margin:clamp(6px,1.4svh,14px) 0 clamp(10px,2svh,22px)}
-  .price li{padding:clamp(4px,1svh,11px) 0;line-height:1.35}
-  .gift{margin-top:2px}
-
-  .person-sec>.wrap{flex:1 1 0;display:flex;flex-direction:column}
-  .person{flex:1 1 0;display:flex;flex-direction:column;gap:clamp(8px,1.8svh,20px)}
-  .person img{flex:1 1 0;min-height:110px;height:0;width:100%;aspect-ratio:auto;object-position:50% 28%;border-radius:22px}
-  .person blockquote{font-size:clamp(1.15rem,3.2svh,1.6rem);margin-bottom:clamp(4px,1svh,12px)}
-  .cv{margin-top:clamp(4px,.8svh,10px);font-size:clamp(13.5px,2.15svh,15.5px)}
-  .cv li{padding:clamp(4px,.9svh,11px) 0;line-height:1.35}
-
-  .faq{margin-top:clamp(8px,2svh,28px);gap:clamp(4px,.8svh,8px)}
-  details{border-radius:14px;padding:0 16px}
-  summary{min-height:44px;padding:4px 0;line-height:1.3}
-  details p{padding:0 0 10px;font-size:clamp(14px,2.2svh,16px);line-height:1.4}
-
-  .end{padding-bottom:calc(8px + env(safe-area-inset-bottom,0px))}
-  .end h2{font-size:clamp(1.6rem,min(8vw,4.8svh),2.4rem)}
-  .end .cta{flex-direction:row;justify-content:center;gap:8px;margin-top:clamp(12px,2.6svh,26px)}
-  .end .cta .btn{flex:1;width:auto;padding:8px 10px;white-space:nowrap}
-  .contact{margin-top:clamp(14px,4svh,48px)}
-  .contact a{min-height:48px;padding:clamp(4px,1svh,12px) 0}
-  .copy-end{margin-top:clamp(10px,2.4svh,30px)}
+  html{scroll-snap-type:y mandatory}
+  .s{scroll-snap-align:start}
 }
-/* shortest phones: drop the decorative figure so the list and button stay on screen */
-@media (max-width:899px) and (min-height:500px) and (max-height:620px){
-  .js .map{display:none}
-  .hurt .eyebrow{display:none}
-  .hurt>.wrap,.result{flex:none}
-  .price-sec .eyebrow{display:none}
-  .price-sec .ptabs{margin-top:8px}
-  .price{padding:10px 16px}
-  .price h3,.price .dur{display:inline}
-  .price .dur{margin-left:6px}
-  .price li{padding:3px 0}
-  .price ul{margin:4px 0 8px}
+/* very short screens */
+@media (max-width:899px) and (max-height:620px){
+  .s{padding-top:calc(var(--sat) + 12px);padding-bottom:10px}
+  .who{padding-bottom:0}
+  .person{padding:0}
+  .k{margin-bottom:3px;font-size:11px}
+  .lead{display:none}
+  .art{min-height:130px}
+  .tl{margin-top:8px;gap:2px}
+  .tl p{padding-bottom:2px;font-size:13.5px}
+  .tl h3{font-size:15px}
+  .doc h3{font-size:15px}
+  .doc p{font-size:13px}
+  .bib{padding-top:12px}
+  .bib li{padding:2px 0;font-size:14px}
+  .amount{margin:0}
+  .bib .btn{min-height:44px}
+  .kit p{font-size:13px}
+  .kit svg{width:28px;height:28px}
+  .bio{padding-top:12px}
+  .cv{font-size:13px}
+}
+@media (max-width:899px) and (max-height:700px){
+  .kit p{font-size:13.5px;line-height:1.28}
+}
+@media (max-width:359px){
+  .dock .btn{padding:8px 14px;font-size:15px}
+  .kit li{padding:8px 10px}
+  .kit p{font-size:12.5px}
+  .kit svg{width:22px;height:22px}
+  .doc{padding-left:12px;padding-right:12px}
+  .doc p{font-size:12.5px}
+  .ways a{padding:10px}
+  .ways b{font-size:13px}
+}
+
+/* reveal */
+.js-move .rise{opacity:0;transform:translateY(26px);transition:opacity .6s,transform .6s cubic-bezier(.2,.7,.2,1)}
+.js-move .in .rise{opacity:1;transform:none}
+.js-move .hero .bgimg{animation:settle 2.4s cubic-bezier(.2,.7,.2,1) both}
+@keyframes settle{from{transform:scale(1.12)}}
+
+/* larger screens */
+@media (min-width:900px){
+  :root{--dock:68px;--pad:max(40px,calc(50vw - 520px))}
+  body{font-size:17px}
+  .dock{top:0;bottom:auto;border-top:0;border-bottom:1px solid var(--line);padding:0 var(--pad)}
+  #progress{top:auto;bottom:-2px}
+  main{padding:var(--dock) 0 0}
+  .s{min-height:calc(100vh - var(--dock));padding:56px var(--pad);justify-content:center;scroll-margin-top:var(--dock)}
+  h1{font-size:5rem}h2{font-size:3rem}
+  .fill{flex:none}
+  dialog{margin:auto;border-radius:26px}
+  .hero{justify-content:space-between}
+  .hero .bgimg{object-position:50% 58%;top:0}
+  .brand{visibility:hidden}
+  .why{justify-content:space-between}
+  .why .bgimg{object-position:50% 40%;top:0;height:100%}
+  .why h2{font-size:4rem}
+  #video .seg{display:none}
+  .rail{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:28px 0 0;padding:0;overflow:visible}
+  .art{flex:none;height:230px}
+  .tiles{grid-template-columns:repeat(3,1fr);grid-auto-rows:170px}
+  .who{padding:56px var(--pad)}
+  .who header{padding:0 0 28px}
+  .bands{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .bands li{grid-template-columns:1fr;align-content:space-between;min-height:320px;border-radius:24px;padding:28px}
+  .bands svg{order:-1}
+  .tl,.qs{max-width:720px}
+  .tl li{min-height:calc(var(--m) * 4px + 40px)}
+  .doc{max-width:640px}
+  .kit{grid-template-columns:repeat(4,1fr);grid-auto-rows:280px}
+  .policy{margin-top:12px}
+  .pay .seg{display:none}
+  .bibs{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px}
+  .js .bib.off{display:flex}
+  .person{display:grid;grid-template-columns:2fr 3fr;gap:56px;align-content:center;padding:56px var(--pad)}
+  .photo{height:560px;border-radius:28px;overflow:hidden}
+  .bio{margin:0;padding:0;align-self:center}
+  .bio blockquote{font-size:2.6rem}
+  .qs li{min-height:76px}
+  .last{justify-content:center;gap:32px}
+  .last>*{max-width:760px}
+  .last .btn{width:auto;align-self:flex-start}
+  .ways{grid-template-columns:repeat(4,1fr);max-width:none}
 }
 </style>
 <script>
@@ -409,356 +346,330 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserve
 </head>
 <body>
 <a class="skip" href="#obsah">Přeskočit na obsah</a>
-<header class="top" id="hlavicka">
-  <div class="wrap">
-    <a class="logo" href="#top" aria-label="Runec, nahoru"><img class="lt" src="assets/logo-light.svg" width="324" height="140" alt=""><img class="dk" src="assets/logo.svg" width="324" height="140" alt="Runec"></a>
-    <nav class="links" aria-label="Hlavní">
-      <a href="#video">Co sledujeme</a>
-      <a href="#potize">Co tě trápí</a>
-      <a href="#prubeh">Průběh</a>
-      <a href="#cena">Cena</a>
-      <a href="#otazky">Otázky</a>
-    </nav>
-    <div class="tools">
-      <a class="pill" href="#cena"><span>Rezervovat</span></a>
-      <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
-    </div>
-  </div>
-  <div class="progress" id="progress"></div>
-</header>
-<nav class="sheet" id="menu" aria-label="Menu">
-  <a href="#video">Co sledujeme</a>
-  <a href="#potize">Co tě trápí</a>
-  <a href="#prubeh">Průběh</a>
-  <a href="#priprava">Příprava</a>
-  <a href="#cena">Cena</a>
-  <a href="#kdo">Kdo tě povede</a>
-  <a href="#otazky">Otázky</a>
-  <a href="#kontakt">Kontakt</a>
-</nav>
 
 <main id="obsah">
-<section class="hero" id="top">
-  <div class="bg"><img src="assets/hero-792.webp" srcset="assets/hero-576.webp 576w, assets/hero-792.webp 792w" sizes="(min-width: 900px) 560px, 130vw" width="792" height="992" alt="Běžec na atletické dráze při západu slunce" fetchpriority="high"></div>
-  <div class="copy">
-    <p class="eyebrow">Běžecká diagnostika · Praha 5</p>
+
+<section class="s hero in" id="top">
+  <img class="bgimg" src="assets/hero-792.webp" srcset="assets/hero-576.webp 576w, assets/hero-792.webp 792w" sizes="(min-width: 900px) 100vw, 130vw" width="792" height="992" alt="Běžec na atletické dráze při západu slunce" fetchpriority="high">
+  <div class="brand"><img src="assets/logo-light.svg" width="324" height="140" alt="Runec"></div>
+  <div>
+    <p class="k">Běžecká diagnostika · Praha 5</p>
     <h1><span>Tvůj běh</span> <span>pod</span> <span>drobnohledem.</span></h1>
     <p class="lede">90 minut videoanalýzy a práce na technice. Odejdeš s jasným plánem, co dál.</p>
-    <div class="cta">
-      <a class="btn white" href="#cena">Rezervovat termín</a>
-      <a class="btn glass" href="#video">Jak to funguje</a>
-    </div>
+    <div class="heromore"><span>90 min · 3&nbsp;000&nbsp;Kč</span><a href="#proc">Jak to funguje ↓</a></div>
   </div>
 </section>
 
-<section class="say">
-  <div class="wrap">
-    <p id="say">Běháš pravidelně, ale vlastní techniku při tom nevidíš. Podíváme se na ni spolu, ze záznamu i naživo. A hned ji začneme ladit.</p>
-  </div>
+<section class="s why" id="proc">
+  <picture><source media="(min-width: 900px)" srcset="assets/motion-wide.webp"><img class="bgimg" src="assets/motion.webp" width="552" height="720" alt="Běžec v pohybu, černobíle" loading="lazy" decoding="async"></picture>
+  <h2 class="rise">Běháš pravidelně, ale vlastní techniku při tom nevidíš.</h2>
+  <p class="rise">Podíváme se na ni spolu, ze záznamu i naživo. A hned ji začneme ladit.</p>
 </section>
 
-<section class="story" id="video">
-  <div class="wrap head">
-    <p class="eyebrow">Videoanalýza</p>
+<section class="s dark" id="video">
+  <header>
+    <p class="k">Videoanalýza</p>
     <h2>Co na tvém běhu sledujeme</h2>
+  </header>
+  <div class="seg" id="vtabs" role="tablist" aria-label="Co sledujeme">
+    <button type="button" role="tab" aria-selected="true">Došlap</button>
+    <button type="button" role="tab" aria-selected="false">Nohy</button>
+    <button type="button" role="tab" aria-selected="false">Trup</button>
+    <button type="button" role="tab" aria-selected="false">Kadence</button>
+    <button type="button" role="tab" aria-selected="false">Dech</button>
   </div>
-  <div class="stage" id="stage" data-step="0">
-    <div class="viz">
-      <svg viewBox="140 250 520 520" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Běžec s vyznačenými body došlapu, nohou, trupu a paží">
-        <g class="zoom" id="zoom">
-          <image href="assets/hero-792.webp" width="792" height="992"/>
-          <path class="part f-body" d="M430,356 L405,396 L403,474 M405,396 L367,421 L392,440 L450,424"/>
-          <path class="part f-legs" d="M403,474 L449,521 L469,584 M403,474 L374,525 L314,519"/>
-          <path class="part f-foot" d="M469,584 L498,598 M314,519 L289,539"/>
-          <circle class="halo" cx="404" cy="420" r="28"/>
-          <circle class="dot" cx="405" cy="396" r="5"/><circle class="dot" cx="403" cy="474" r="5"/><circle class="dot" cx="449" cy="521" r="5"/><circle class="dot" cx="469" cy="584" r="5"/><circle class="dot" cx="374" cy="525" r="5"/><circle class="dot" cx="314" cy="519" r="5"/>
-        </g>
-      </svg>
-    </div>
-    <div class="tabs" id="tabs" role="tablist" aria-label="Co sledujeme">
-      <button type="button" role="tab" aria-selected="true">Došlap</button>
-      <button type="button" role="tab" aria-selected="false">Nohy</button>
-      <button type="button" role="tab" aria-selected="false">Trup</button>
-      <button type="button" role="tab" aria-selected="false">Kadence</button>
-      <button type="button" role="tab" aria-selected="false">Dech</button>
-    </div>
-    <ol class="caps" id="caps">
-      <li class="on"><h3>Došlap</h3><p>Kam a jak pokládáš nohu vzhledem k tělu.</p></li>
-      <li><h3>Kotník, koleno, kyčel</h3><p>Jak tyhle tři klouby spolupracují, když se o nohu opřeš.</p></li>
-      <li><h3>Držení těla</h3><p>Co během běhu dělá trup, hlava a paže.</p></li>
-      <li><h3>Kadence</h3><p>Kolik kroků uděláš za minutu a jaký má tvůj běh rytmus.</p></li>
-      <li><h3>Dýchání</h3><p>Jak dýcháš v pohybu. Řešíme podle potřeby a úrovně.</p></li>
-    </ol>
-  </div>
+  <ol class="rail fill" id="rail">
+    <li class="card on">
+      <div class="art"><svg viewBox="0 0 300 300" role="img" aria-label="Schéma: kde noha dopadá vůči těžišti">
+        <path class="thin dash" d="M112,52 V250"/>
+        <path class="ln" d="M112,52 L170,135 L204,214"/>
+        <path class="gfill" d="M192,252 C184,240 184,222 193,214 L214,212 C219,222 228,227 242,227 L264,223 C276,222 278,236 266,240 L204,255 C199,256 195,255 192,252 Z"/>
+        <path d="M194,245 L272,230" fill="none" stroke="#141416" stroke-width="3" stroke-linecap="round"/>
+        <circle class="ofill" cx="112" cy="52" r="11"/><circle class="jt" cx="170" cy="135" r="9"/>
+        <path class="thin" d="M20,256 H282"/>
+        <path class="acc" d="M112,272 H198 M122,265 L112,272 L122,279 M188,265 L198,272 L188,279"/>
+        <text x="126" y="48">těžiště</text><text x="216" y="194">došlap</text>
+      </svg></div>
+      <div class="txt"><h3>Došlap</h3><p>Kam a jak pokládáš nohu vzhledem k tělu.</p></div>
+    </li>
+    <li class="card">
+      <div class="art"><svg viewBox="0 0 300 300" role="img" aria-label="Schéma: kyčel, koleno a kotník">
+        <path class="ln" d="M112,50 L196,148 L128,248 L182,262"/>
+        <path class="acc march" d="M170,118 A40,40 0 0 0 174,181"/>
+        <path class="acc march" d="M145,223 A30,30 0 0 1 157,255"/>
+        <circle class="jt" cx="112" cy="50" r="15"/><circle class="jt" cx="196" cy="148" r="15"/><circle class="jt" cx="128" cy="248" r="13"/>
+        <text x="138" y="48">kyčel</text><text x="220" y="153">koleno</text><text x="54" y="253">kotník</text>
+      </svg></div>
+      <div class="txt"><h3>Kotník, koleno, kyčel</h3><p>Jak tyhle tři klouby spolupracují, když se o nohu opřeš.</p></div>
+    </li>
+    <li class="card">
+      <div class="art"><svg viewBox="0 0 300 300" role="img" aria-label="Schéma: náklon trupu, hlava a paže">
+        <path class="thin dash" d="M136,256 V36"/>
+        <path class="ln" d="M136,256 L174,112" style="stroke-width:22"/>
+        <circle class="gfill" cx="187" cy="64" r="28"/>
+        <path class="ln" d="M169,126 L106,166 L150,204" style="stroke:#a9dcb4"/>
+        <path class="acc march" d="M136,166 A90,90 0 0 1 159,169"/>
+        <path class="acc" d="M198,180 C198,210 180,230 150,234 M160,226 L149,234 L161,242"/>
+        <text x="228" y="70">hlava</text><text x="188" y="142">trup</text><text x="58" y="172">paže</text>
+      </svg></div>
+      <div class="txt"><h3>Držení těla</h3><p>Co během běhu dělá trup, hlava a paže.</p></div>
+    </li>
+    <li class="card">
+      <div class="art"><svg viewBox="0 0 300 300" role="img" aria-label="Schéma: rytmus kroků levé a pravé nohy">
+        <path class="thin" d="M16,150 H284"/>
+        <path class="thin" d="M40,140 v20 M84,140 v20 M128,140 v20 M172,140 v20 M216,140 v20 M260,140 v20"/>
+        <g class="step" style="--i:0"><ellipse cx="40" cy="92" rx="14" ry="24"/><circle cx="40" cy="126" r="9"/></g>
+        <g class="step" style="--i:1"><ellipse cx="84" cy="208" rx="14" ry="24"/><circle cx="84" cy="242" r="9"/></g>
+        <g class="step" style="--i:2"><ellipse cx="128" cy="92" rx="14" ry="24"/><circle cx="128" cy="126" r="9"/></g>
+        <g class="step" style="--i:3"><ellipse cx="172" cy="208" rx="14" ry="24"/><circle cx="172" cy="242" r="9"/></g>
+        <g class="step" style="--i:4"><ellipse cx="216" cy="92" rx="14" ry="24"/><circle cx="216" cy="126" r="9"/></g>
+        <g class="step" style="--i:5"><ellipse cx="260" cy="208" rx="14" ry="24"/><circle cx="260" cy="242" r="9"/></g>
+        <text x="16" y="44">levá</text><text x="16" y="288">pravá</text>
+      </svg></div>
+      <div class="txt"><h3>Kadence</h3><p>Kolik kroků uděláš za minutu a jaký má tvůj běh rytmus.</p></div>
+    </li>
+    <li class="card">
+      <div class="art"><svg viewBox="0 0 300 300" role="img" aria-label="Schéma: nádech a výdech">
+        <g class="lung"><circle cx="150" cy="122" r="92" fill="none" stroke="#a9dcb4" stroke-width="2" opacity=".35"/><circle cx="150" cy="122" r="66" fill="#a9dcb4" opacity=".18"/><circle cx="150" cy="122" r="40" fill="#a9dcb4"/></g>
+        <path class="acc" d="M20,254 C42,254 50,222 80,222 S118,286 150,286 S188,222 220,222 S258,254 280,254"/>
+        <text x="55" y="210">nádech</text><text x="162" y="294">výdech</text>
+      </svg></div>
+      <div class="txt"><h3>Dýchání</h3><p>Jak dýcháš v pohybu. Řešíme podle potřeby a úrovně.</p></div>
+    </li>
+  </ol>
 </section>
 
-<section class="hurt" id="potize">
-  <div class="wrap">
-    <div class="rise">
-      <p class="eyebrow">Tvoje potíže</p>
-      <h2>Co tě trápí?</h2>
-      <p class="sub" style="margin-left:auto;margin-right:auto">Ťukni na místo a uvidíš, na co se při diagnostice zaměříme.</p>
-    </div>
-    <div class="chips" id="chips" role="group" aria-label="Vyber potíž">
-      <button type="button" aria-pressed="true">Koleno</button>
-      <button type="button" aria-pressed="false">Holeň</button>
-      <button type="button" aria-pressed="false">Achillovka</button>
-      <button type="button" aria-pressed="false">Kyčel</button>
-      <button type="button" aria-pressed="false">Chodidlo</button>
-      <button type="button" aria-pressed="false">Chci se zlepšit</button>
-    </div>
-    <div class="result" id="result" data-area="0">
-      <div class="map" aria-hidden="true">
-        <svg viewBox="270 385 240 232">
-          <path class="bone" d="M430,356 L405,396 L403,474 M405,396 L367,421 L392,440 L450,424 M403,474 L449,521 L469,584 L498,598 M403,474 L374,525 L314,519 L289,539"/>
-          <circle class="bone" cx="436" cy="347" r="12"/>
-          <circle class="joint" cx="405" cy="396" r="6"/><circle class="joint" cx="403" cy="474" r="6"/><circle class="joint" cx="449" cy="521" r="6"/><circle class="joint" cx="469" cy="584" r="6"/><circle class="joint" cx="374" cy="525" r="6"/><circle class="joint" cx="314" cy="519" r="6"/>
-          <g class="spot s0"><circle class="ring" cx="449" cy="521" r="13"/><circle cx="449" cy="521" r="6.500"/></g><g class="spot s1"><circle class="ring" cx="459" cy="551" r="13"/><circle cx="459" cy="551" r="6.500"/></g><g class="spot s2"><circle class="ring" cx="461" cy="576" r="13"/><circle cx="461" cy="576" r="6.500"/></g><g class="spot s3"><circle class="ring" cx="403" cy="474" r="13"/><circle cx="403" cy="474" r="6.500"/></g><g class="spot s4"><circle class="ring" cx="486" cy="593" r="13"/><circle cx="486" cy="593" r="6.500"/></g>
-        </svg>
-      </div>
-      <div id="panels" aria-live="polite">
-        <div class="panel"><h3>Koleno: na co se podíváme</h3><ol><li>Došlap a kam dopadá noha vůči tělu</li><li>Spolupráce kyčle, kolene a kotníku</li><li>Kadence a délka kroku</li></ol></div>
-        <div class="panel" hidden><h3>Holeň: na co se podíváme</h3><ol><li>Způsob došlapu</li><li>Kadence a délka kroku</li><li>Práce kotníku a lýtka</li></ol></div>
-        <div class="panel" hidden><h3>Achillovka: na co se podíváme</h3><ol><li>Práce kotníku a lýtka při odrazu</li><li>Došlap</li><li>Cviky na posílení slabých míst</li></ol></div>
-        <div class="panel" hidden><h3>Kyčel: na co se podíváme</h3><ol><li>Držení trupu a pánve</li><li>Práce kyčle při odrazu</li><li>Kompenzační cvičení</li></ol></div>
-        <div class="panel" hidden><h3>Chodidlo: na co se podíváme</h3><ol><li>Způsob došlapu</li><li>Práce kotníku</li><li>Cviky pro chodidlo a lýtko</li></ol></div>
-        <div class="panel" hidden><h3>Chci se zlepšit: na co se podíváme</h3><ol><li>Efektivita tvého kroku</li><li>Technika na míru</li><li>Prevence zranění</li></ol></div>
-      </div>
-      <div class="foot"><a class="btn" href="#cena">Rezervovat diagnostiku</a><p class="small">Tohle není diagnóza. Při silné nebo náhlé bolesti nejdřív navštiv lékaře.</p></div>
-    </div>
+<section class="s soft" id="potize">
+  <header>
+    <p class="k">Tvoje potíže</p>
+    <h2>Co tě trápí?</h2>
+    <p class="lead">Ťukni a uvidíš, na co se zaměříme.</p>
+  </header>
+  <div class="tiles fill">
+    <button type="button" data-open="p0">Koleno</button>
+    <button type="button" data-open="p1">Holeň</button>
+    <button type="button" data-open="p2">Achillovka</button>
+    <button type="button" data-open="p3">Kyčel</button>
+    <button type="button" data-open="p4">Chodidlo</button>
+    <button type="button" data-open="p5" class="alt">Chci se zlepšit</button>
   </div>
+  <dialog id="p0" aria-label="Koleno"><div class="sh"><div class="shhead"><h3>Koleno: na co se podíváme</h3><button type="button" class="x" data-close aria-label="Zavřít">×</button></div><ol><li>Došlap a kam dopadá noha vůči tělu</li><li>Spolupráce kyčle, kolene a kotníku</li><li>Kadence a délka kroku</li></ol><a class="btn" href="#cena">Rezervovat diagnostiku</a><p class="small">Tohle není diagnóza. Při silné nebo náhlé bolesti nejdřív navštiv lékaře.</p></div></dialog>
+  <dialog id="p1" aria-label="Holeň"><div class="sh"><div class="shhead"><h3>Holeň: na co se podíváme</h3><button type="button" class="x" data-close aria-label="Zavřít">×</button></div><ol><li>Způsob došlapu</li><li>Kadence a délka kroku</li><li>Práce kotníku a lýtka</li></ol><a class="btn" href="#cena">Rezervovat diagnostiku</a><p class="small">Tohle není diagnóza. Při silné nebo náhlé bolesti nejdřív navštiv lékaře.</p></div></dialog>
+  <dialog id="p2" aria-label="Achillovka"><div class="sh"><div class="shhead"><h3>Achillovka: na co se podíváme</h3><button type="button" class="x" data-close aria-label="Zavřít">×</button></div><ol><li>Práce kotníku a lýtka při odrazu</li><li>Došlap</li><li>Cviky na posílení slabých míst</li></ol><a class="btn" href="#cena">Rezervovat diagnostiku</a><p class="small">Tohle není diagnóza. Při silné nebo náhlé bolesti nejdřív navštiv lékaře.</p></div></dialog>
+  <dialog id="p3" aria-label="Kyčel"><div class="sh"><div class="shhead"><h3>Kyčel: na co se podíváme</h3><button type="button" class="x" data-close aria-label="Zavřít">×</button></div><ol><li>Držení trupu a pánve</li><li>Práce kyčle při odrazu</li><li>Kompenzační cvičení</li></ol><a class="btn" href="#cena">Rezervovat diagnostiku</a><p class="small">Tohle není diagnóza. Při silné nebo náhlé bolesti nejdřív navštiv lékaře.</p></div></dialog>
+  <dialog id="p4" aria-label="Chodidlo"><div class="sh"><div class="shhead"><h3>Chodidlo: na co se podíváme</h3><button type="button" class="x" data-close aria-label="Zavřít">×</button></div><ol><li>Způsob došlapu</li><li>Práce kotníku</li><li>Cviky pro chodidlo a lýtko</li></ol><a class="btn" href="#cena">Rezervovat diagnostiku</a><p class="small">Tohle není diagnóza. Při silné nebo náhlé bolesti nejdřív navštiv lékaře.</p></div></dialog>
+  <dialog id="p5" aria-label="Chci se zlepšit"><div class="sh"><div class="shhead"><h3>Chci se zlepšit: na co se podíváme</h3><button type="button" class="x" data-close aria-label="Zavřít">×</button></div><ol><li>Efektivita tvého kroku</li><li>Technika na míru</li><li>Prevence zranění</li></ol><a class="btn" href="#cena">Rezervovat diagnostiku</a><p class="small">Tohle není diagnóza. Při silné nebo náhlé bolesti nejdřív navštiv lékaře.</p></div></dialog>
 </section>
 
-<section id="pro-koho">
-  <div class="wrap">
-    <div class="rise">
-      <p class="eyebrow">Pro hobby i výkonnostní běžce</p>
-      <h2>Ať běháš jakkoli</h2>
-    </div>
-    <ul class="cards">
-      <li class="rise"><h3>Začínáš s během</h3><p>Projdeme základy techniky a ukážeme, na co se soustředit jako první.</p></li>
-      <li class="rise"><h3>Trénuješ na závod</h3><p>Podíváme se na efektivitu tvého kroku a vybereme drilly na míru.</p></li>
-      <li class="rise"><h3>Vracíš se po pauze</h3><p>Probereme, co tě zastavilo, a na co si při návratu dát pozor.</p></li>
+<section class="s who" id="pro-koho">
+  <header>
+    <p class="k">Pro hobby i výkonnostní běžce</p>
+    <h2>Ať běháš jakkoli</h2>
+  </header>
+  <ul class="bands fill">
+    <li class="b1"><div><h3>Začínáš s během</h3><p>Projdeme základy techniky a ukážeme, na co se soustředit jako první.</p></div>
+      <svg viewBox="0 0 52 52" aria-hidden="true"><path d="M26,46 V24 M26,28 C26,16 18,10 7,10 C7,21 15,28 26,28 M26,24 C26,13 34,6 45,6 C45,17 37,24 26,24"/></svg></li>
+    <li class="b2"><div><h3>Trénuješ na závod</h3><p>Podíváme se na efektivitu tvého kroku a vybereme drilly na míru.</p></div>
+      <svg viewBox="0 0 52 52" aria-hidden="true"><path d="M10,48 V6 M10,8 H44 V30 H10"/><path fill="currentColor" stroke="none" d="M10,8h11v11H10zM32,8h12v11H32zM21,19h11v11H21z"/></svg></li>
+    <li class="b3"><div><h3>Vracíš se po pauze</h3><p>Probereme, co tě zastavilo, a na co si při návratu dát pozor.</p></div>
+      <svg viewBox="0 0 52 52" aria-hidden="true"><path d="M10,24 A17,17 0 1 1 14,38 M6,14 L10,25 L21,22"/></svg></li>
+  </ul>
+</section>
+
+<section class="s" id="prubeh">
+  <header>
+    <p class="k">Průběh</p>
+    <h2>90 minut, které běžíme spolu</h2>
+  </header>
+  <ol class="tl fill">
+    <li style="--m:10;--a:.45"><time>0:00</time><i></i><div><h3>Povídáme si <small>10 min</small></h3><p>Jak běháš, co tě trápí a co chceš zlepšit.</p></div></li>
+    <li style="--m:20;--a:.7"><time>0:10</time><i></i><div><h3>Natáčíme <small>20 min</small></h3><p>Záznam běhu z různých úhlů a živé pozorování.</p></div></li>
+    <li style="--m:15;--a:1"><time>0:30</time><i></i><div><h3>Díváme se <small>15 min</small></h3><p>Projdeme video a vysvětlíme, co a proč se děje.</p></div></li>
+    <li style="--m:35" class="main"><time>0:45</time><i></i><div><h3>Ladíme techniku <small>35 min</small></h3><p>Korekce a drilly rovnou v pohybu.</p></div></li>
+    <li style="--m:10;--a:.7"><time>1:20</time><i></i><div><h3>Plánujeme <small>10 min</small></h3><p>Co dělat dál, jaké drilly provádět a jak na kompenzaci.</p></div></li>
+    <li class="end"><time>1:30</time><span>Hotovo</span></li>
+  </ol>
+</section>
+
+<section class="s dark" id="odneses">
+  <header>
+    <p class="k">Po diagnostice</p>
+    <h2>Domů si neseš víc než video</h2>
+  </header>
+  <div class="doc fill rise">
+    <div class="docbar"><img src="assets/logo.svg" width="324" height="140" alt=""><span>Tvoje diagnostika</span></div>
+    <ul>
+      <li><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M3,12l5,5L19,5"/></svg><div><h3>Plán drillů a kompenzačních cviků</h3><p>Cviky pro posílení slabých míst a prevenci zranění.</p></div></li>
+      <li><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M3,12l5,5L19,5"/></svg><div><h3>Korekce na místě</h3><p>Praktické cvičení s okamžitou zpětnou vazbou.</p></div></li>
+      <li><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M3,12l5,5L19,5"/></svg><div><h3>Písemné shrnutí</h3><p>Jasný plán, co dělat dál pro zlepšení techniky.</p></div></li>
+      <li><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M3,12l5,5L19,5"/></svg><div><h3>Protokol na přání</h3><p>V případě zájmu zasílám protokol s výsledky, hodnocením a doporučením pro další kroky.</p></div></li>
+      <li><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M3,12l5,5L19,5"/></svg><div><h3>Followup konzultace</h3><p>Možnost vrátit se k tomu, jak se ti daří.</p></div></li>
     </ul>
   </div>
 </section>
 
-<section class="flow" id="prubeh">
-  <div class="wrap">
-    <div class="rise" style="text-align:center">
-      <p class="eyebrow">Průběh</p>
-      <h2>90 minut, které běžíme spolu</h2>
+<section class="s soft" id="priprava">
+  <header>
+    <p class="k">Příprava</p>
+    <h2>Stačí přijít v běžeckém</h2>
+  </header>
+  <ul class="kit fill">
+    <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M17,6 L5,13 L10,23 L15,21 V42 H33 V21 L38,23 L43,13 L31,6 C29,12 19,12 17,6 Z"/></svg><h3>Oblečení</h3><p>Přiléhavé, s odlišnou barvou vršku a spodku, a podle počasí.</p></li>
+    <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4,33 V17 C9,20 13,19 15,15 L27,25 C33,28 44,27 44,34 V37 H8 C5,37 4,36 4,33 Z M4,31 H44 M19,19 L15,24 M23,22 L19,27"/></svg><h3>Boty</h3><p>Ty, ve kterých běžně běháš.</p></li>
+    <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24,43 C24,43 10,29 10,19 A14,14 0 0 1 38,19 C38,29 24,43 24,43 Z"/><circle cx="24" cy="19" r="5"/></svg><h3>Místo</h3><p>Venku v přilehlém parku, případně na běžeckém pásu. Dej předem vědět, co to bude.</p></li>
+    <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8,9 H40 A4,4 0 0 1 44,13 V29 A4,4 0 0 1 40,33 H23 L13,41 V33 H8 A4,4 0 0 1 4,29 V13 A4,4 0 0 1 8,9 Z M19,17 C19,11 30,12 29,18 C28,21 24,21 24,24 M24,28 v.5"/></svg><h3>V hlavě</h3><p>Promysli si, co chceš zlepšit a kdy tě co bolí.</p></li>
+  </ul>
+  <p class="policy"><b>Změna plánu</b>Termín zruš nejméně 24 hodin předem, jinak se hradí 100&nbsp;% ceny.</p>
+</section>
+
+<section class="s pay" id="cena">
+  <header>
+    <p class="k">Cena</p>
+    <h2>Jedna jasná cena</h2>
+  </header>
+  <div class="seg" id="ptabs" role="tablist" aria-label="Vyber službu">
+    <button type="button" role="tab" aria-selected="true">Diagnostika</button>
+    <button type="button" role="tab" aria-selected="false">Fyzioterapie</button>
+  </div>
+  <div class="bibs fill" id="bibs">
+    <div class="bib">
+      <div><h3>Běžecká diagnostika</h3><p class="dur">90 minut</p></div>
+      <p class="amount">3&nbsp;000 <small>Kč</small></p>
+      <ul>
+        <li>Kompletní video analýza techniky</li>
+        <li>Individuální korekce na místě</li>
+        <li>Plán drillů a kompenzačních cviků</li>
+        <li>Písemné shrnutí a doporučení</li>
+        <li>Možnost followup konzultace</li>
+      </ul>
+      <div><a class="btn" href="https://fyziotrend.cz" rel="noopener">Rezervovat termín</a>
+      <div class="gift"><a href="mailto:info@runec.cz?subject=D%C3%A1rkov%C3%BD%20poukaz">Dárkový poukaz ›</a><span>info@runec.cz</span></div></div>
     </div>
-    <ol class="line" id="line">
-      <li><time datetime="PT10M">10<small>min</small></time><div><h3>Povídáme si</h3><p>Jak běháš, co tě trápí a co chceš zlepšit.</p></div></li>
-      <li><time datetime="PT20M">20<small>min</small></time><div><h3>Natáčíme</h3><p>Záznam běhu z různých úhlů a živé pozorování.</p></div></li>
-      <li><time datetime="PT15M">15<small>min</small></time><div><h3>Díváme se</h3><p>Projdeme video a vysvětlíme, co a proč se děje.</p></div></li>
-      <li><time datetime="PT35M">35<small>min</small></time><div><h3>Ladíme techniku</h3><p>Korekce a drilly rovnou v pohybu.</p></div></li>
-      <li><time datetime="PT10M">10<small>min</small></time><div><h3>Plánujeme</h3><p>Co dělat dál, jaké drilly provádět a jak na kompenzaci.</p></div></li>
-    </ol>
+    <div class="bib off">
+      <div><h3>Fyzioterapie</h3><p class="dur">60 minut · navazující péče</p></div>
+      <p class="amount"><small>od</small> 1&nbsp;300 <small>Kč / hod</small></p>
+      <ul>
+        <li>Individuální vyšetření a pohybová diagnostika</li>
+        <li>Manuální terapie a uvolnění přetížených struktur</li>
+        <li>Cílené cvičení a edukace pro další péči</li>
+        <li>Navazující péče po diagnostice běhu</li>
+      </ul>
+      <div><a class="btn line" href="https://fyziotrend.cz" rel="noopener">Rezervovat termín</a></div>
+    </div>
   </div>
 </section>
 
-<section class="take" id="odneses">
-  <div class="wrap">
-    <div class="rise">
-      <p class="eyebrow">Po diagnostice</p>
-      <h2>Domů si neseš víc než video</h2>
-    </div>
-    <ul class="bento">
-      <li class="hi rise"><h3>Plán drillů a kompenzačních cviků</h3><p>Cviky pro posílení slabých míst a prevenci zranění.</p></li>
-      <li class="rise"><h3>Korekce na místě</h3><p>Praktické cvičení s okamžitou zpětnou vazbou.</p></li>
-      <li class="rise"><h3>Písemné shrnutí</h3><p>Jasný plán, co dělat dál pro zlepšení techniky.</p></li>
-      <li class="rise"><h3>Protokol na přání</h3><p>V případě zájmu zasílám protokol s výsledky, hodnocením a doporučením pro další kroky.</p></li>
-      <li class="rise"><h3>Followup konzultace</h3><p>Možnost vrátit se k tomu, jak se ti daří.</p></li>
+<section class="s person" id="kdo">
+  <div class="photo"><img src="assets/michaela-660.webp" srcset="assets/michaela-480.webp 480w, assets/michaela-660.webp 660w" sizes="(min-width: 900px) 420px, 100vw" width="660" height="825" alt="Mgr. Michaela Janíčková" loading="lazy" decoding="async"></div>
+  <div class="bio">
+    <p class="k">Kdo tě povede</p>
+    <blockquote>Pohyb bez bolesti a aktivní přístup k léčbě.</blockquote>
+    <h3>Mgr. Michaela Janíčková</h3>
+    <ul class="cv">
+      <li>Fyzioterapii se věnuji od roku 2018</li>
+      <li>Studium: 1. lékařská fakulta UK (Bc.) a FTVS UK (Mgr.)</li>
+      <li>Dvouměsíční stáž na rehabilitační klinice v Bavorsku</li>
+      <li>Praxe v ambulantní i lůžkové fyzioterapii</li>
     </ul>
   </div>
 </section>
 
-<section id="priprava">
-  <div class="wrap">
-    <div class="rise" style="text-align:center">
-      <p class="eyebrow">Příprava</p>
-      <h2>Stačí přijít v běžeckém</h2>
-    </div>
-    <ul class="ready">
-      <li class="rise"><b>Oblečení</b><span>Přiléhavé, s odlišnou barvou vršku a spodku, a podle počasí.</span></li>
-      <li class="rise"><b>Boty</b><span>Ty, ve kterých běžně běháš.</span></li>
-      <li class="rise"><b>Místo</b><span>Venku v přilehlém parku, případně na běžeckém pásu. Dej předem vědět, co to bude.</span></li>
-      <li class="rise"><b>V hlavě</b><span>Promysli si, co chceš zlepšit a kdy tě co bolí.</span></li>
-      <li class="rise"><b>Změna plánu</b><span>Termín zruš nejméně 24 hodin předem, jinak se hradí 100&nbsp;% ceny.</span></li>
-    </ul>
-  </div>
+<section class="s" id="otazky">
+  <header>
+    <p class="k">Otázky</p>
+    <h2>Ještě něco?</h2>
+  </header>
+  <ul class="qs fill">
+    <li><button type="button" data-open="q0">Pro koho je diagnostika?</button></li>
+    <li><button type="button" data-open="q1">Co si vzít s sebou?</button></li>
+    <li><button type="button" data-open="q2">Kde diagnostika probíhá?</button></li>
+    <li><button type="button" data-open="q3">Pomůže to i při bolestech?</button></li>
+    <li><button type="button" data-open="q4">Dostanu něco domů?</button></li>
+    <li><button type="button" data-open="q5">Storno podmínky?</button></li>
+  </ul>
+  <dialog id="q0" aria-label="Pro koho je diagnostika?"><div class="sh"><div class="shhead"><h3>Pro koho je diagnostika?</h3><button type="button" class="x" data-close aria-label="Zavřít">×</button></div><p class="ans">Pro hobby i výkonnostní běžce – pro každého, kdo chce zlepšit techniku, efektivitu běhu nebo řešit opakované obtíže.</p></div></dialog>
+  <dialog id="q1" aria-label="Co si vzít s sebou?"><div class="sh"><div class="shhead"><h3>Co si vzít s sebou?</h3><button type="button" class="x" data-close aria-label="Zavřít">×</button></div><p class="ans">Přiléhavé běžecké oblečení s odlišnou barvou vršku a spodku, běžně používané běžecké boty a oblečení přizpůsobené počasí.</p></div></dialog>
+  <dialog id="q2" aria-label="Kde diagnostika probíhá?"><div class="sh"><div class="shhead"><h3>Kde diagnostika probíhá?</h3><button type="button" class="x" data-close aria-label="Zavřít">×</button></div><p class="ans">Podle domluvy venku v přilehlém parku, případně na běžeckém pásu. Je nutné dát vědět, kde budeme diagnostiku provádět.</p></div></dialog>
+  <dialog id="q3" aria-label="Pomůže to i při bolestech?"><div class="sh"><div class="shhead"><h3>Pomůže to i při bolestech?</h3><button type="button" class="x" data-close aria-label="Zavřít">×</button></div><p class="ans">Diagnostiku přizpůsobujeme aktuálním obtížím a úrovni, cílem je odhalit příčiny a navrhnout konkrétní kroky ke zlepšení.</p></div></dialog>
+  <dialog id="q4" aria-label="Dostanu něco domů?"><div class="sh"><div class="shhead"><h3>Dostanu něco domů?</h3><button type="button" class="x" data-close aria-label="Zavřít">×</button></div><p class="ans">Ano, v případě zájmu zasílám podrobný protokol s výsledky, hodnocením a doporučením pro další kroky.</p></div></dialog>
+  <dialog id="q5" aria-label="Storno podmínky?"><div class="sh"><div class="shhead"><h3>Storno podmínky?</h3><button type="button" class="x" data-close aria-label="Zavřít">×</button></div><p class="ans">Objednaný termín je nutno zrušit minimálně 24 hodin předem. V případě neomluvení sjednaného termínu alespoň 24 hodin předem je 100&nbsp;% ceny hrazeno klientem. Děkujeme za pochopení.</p></div></dialog>
 </section>
 
-<section class="price-sec" id="cena">
-  <div class="wrap">
-    <div class="rise">
-      <p class="eyebrow">Cena</p>
-      <h2>Jedna jasná cena</h2>
-    </div>
-    <div class="ptabs" id="ptabs" role="tablist" aria-label="Vyber službu">
-      <button type="button" role="tab" aria-selected="true">Diagnostika</button>
-      <button type="button" role="tab" aria-selected="false">Fyzioterapie</button>
-    </div>
-    <div class="prices" id="prices">
-      <div class="price rise">
-        <h3>Běžecká diagnostika</h3>
-        <p class="dur">90 minut</p>
-        <p class="amount">3&nbsp;000&nbsp;Kč</p>
-        <ul>
-          <li>Kompletní video analýza techniky</li>
-          <li>Individuální korekce na místě</li>
-          <li>Plán drillů a kompenzačních cviků</li>
-          <li>Písemné shrnutí a doporučení</li>
-          <li>Možnost followup konzultace</li>
-        </ul>
-        <a class="btn" href="https://fyziotrend.cz" rel="noopener">Rezervovat termín</a>
-        <div class="gift"><a href="mailto:info@runec.cz?subject=D%C3%A1rkov%C3%BD%20poukaz">Dárkový poukaz ›</a><span>info@runec.cz</span></div>
-      </div>
-      <div class="price rise off">
-        <h3>Fyzioterapie</h3>
-        <p class="dur">60 minut · navazující péče</p>
-        <p class="amount"><small>od</small> 1&nbsp;300&nbsp;Kč <small>/&nbsp;hod</small></p>
-        <ul>
-          <li>Individuální vyšetření a pohybová diagnostika</li>
-          <li>Manuální terapie a uvolnění přetížených struktur</li>
-          <li>Cílené cvičení a edukace pro další péči</li>
-          <li>Navazující péče po diagnostice běhu</li>
-        </ul>
-        <a class="btn ghost" href="https://fyziotrend.cz" rel="noopener">Rezervovat termín</a>
-      </div>
-    </div>
+<section class="s last" id="kontakt">
+  <h2>Běhej lehčeji, bez bolesti a&nbsp;bez zRUNění.</h2>
+  <a class="btn dark" href="https://fyziotrend.cz" rel="noopener">Rezervovat termín</a>
+  <div class="ways">
+    <a href="tel:+420603302690"><span>Zavolat</span><b>+420&nbsp;603&nbsp;302&nbsp;690</b></a>
+    <a href="https://www.google.com/maps/search/?api=1&amp;query=Ostrovsk%C3%A9ho+253%2F3%2C+Praha+5" rel="noopener"><span>Adresa</span><b>Ostrovského 253/3, Praha&nbsp;5</b></a>
+    <a href="https://www.instagram.com/runec.cz/" rel="noopener"><span>Instagram</span><b>@runec.cz</b></a>
+    <a href="mailto:info@runec.cz"><span>E-mail</span><b>info@runec.cz</b></a>
   </div>
-</section>
-
-<section id="kdo" class="person-sec">
-  <div class="wrap">
-    <div class="person">
-      <img class="rise" src="assets/michaela-660.webp" srcset="assets/michaela-480.webp 480w, assets/michaela-660.webp 660w" sizes="(min-width: 640px) 400px, calc(100vw - 44px)" width="660" height="825" alt="Mgr. Michaela Janíčková" loading="lazy" decoding="async">
-      <div class="rise">
-        <p class="eyebrow">Kdo tě povede</p>
-        <blockquote>Pohyb bez bolesti a aktivní přístup k léčbě.</blockquote>
-        <h3>Mgr. Michaela Janíčková</h3>
-        <ul class="cv">
-          <li>Fyzioterapii se věnuji od roku 2018</li>
-          <li>Studium: 1. lékařská fakulta UK (Bc.) a FTVS UK (Mgr.)</li>
-          <li>Dvouměsíční stáž na rehabilitační klinice v Bavorsku</li>
-          <li>Praxe v ambulantní i lůžkové fyzioterapii</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="faq-sec" id="otazky">
-  <div class="wrap">
-    <div class="rise" style="text-align:center">
-      <p class="eyebrow">Otázky</p>
-      <h2>Ještě něco?</h2>
-    </div>
-    <div class="faq">
-      <details name="faq"><summary>Pro koho je diagnostika?</summary><p>Pro hobby i výkonnostní běžce – pro každého, kdo chce zlepšit techniku, efektivitu běhu nebo řešit opakované obtíže.</p></details>
-      <details name="faq"><summary>Co si vzít s sebou?</summary><p>Přiléhavé běžecké oblečení s odlišnou barvou vršku a spodku, běžně používané běžecké boty a oblečení přizpůsobené počasí.</p></details>
-      <details name="faq"><summary>Kde diagnostika probíhá?</summary><p>Podle domluvy venku v přilehlém parku, případně na běžeckém pásu. Je nutné dát vědět, kde budeme diagnostiku provádět.</p></details>
-      <details name="faq"><summary>Pomůže to i při bolestech?</summary><p>Diagnostiku přizpůsobujeme aktuálním obtížím a úrovni, cílem je odhalit příčiny a navrhnout konkrétní kroky ke zlepšení.</p></details>
-      <details name="faq"><summary>Dostanu něco domů?</summary><p>Ano, v případě zájmu zasílám podrobný protokol s výsledky, hodnocením a doporučením pro další kroky.</p></details>
-      <details name="faq"><summary>Storno podmínky?</summary><p>Objednaný termín je nutno zrušit minimálně 24 hodin předem. V případě neomluvení sjednaného termínu alespoň 24 hodin předem je 100&nbsp;% ceny hrazeno klientem. Děkujeme za pochopení.</p></details>
-    </div>
-  </div>
-</section>
-
-<section class="end" id="kontakt">
-  <div class="wrap">
-    <div class="rise">
-      <h2>Běhej lehčeji, bez bolesti a&nbsp;bez zRUNění.</h2>
-      <div class="cta">
-        <a class="btn white" href="https://fyziotrend.cz" rel="noopener">Rezervovat termín</a>
-        <a class="btn glass" href="tel:+420603302690">Zavolat</a>
-      </div>
-    </div>
-    <ul class="contact">
-      <li><a href="tel:+420603302690"><span>Telefon</span><b>+420&nbsp;603&nbsp;302&nbsp;690</b></a></li>
-      <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Ostrovsk%C3%A9ho+253%2F3%2C+Praha+5" rel="noopener"><span>Adresa</span><b>Ostrovského 253/3, Praha 5</b></a></li>
-      <li><a href="https://www.instagram.com/runec.cz/" rel="noopener"><span>Instagram</span><b>@runec.cz</b></a></li>
-    </ul>
-    <p class="copy-end">© 2026 Runec.cz</p>
-  </div>
+  <p class="copy">© 2026 Runec.cz</p>
 </section>
 </main>
 
+<nav class="dock" aria-label="Hlavní">
+  <div id="progress"></div>
+  <a class="home" href="#top" aria-label="Runec, nahoru"><img src="assets/logo.svg" width="324" height="140" alt="Runec"></a>
+  <a class="btn" href="#cena">Rezervovat</a>
+  <button type="button" class="menubtn" data-open="menu" aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2,5h16M2,10h16M2,15h16"/></svg></button>
+</nav>
+<dialog id="menu" aria-label="Menu"><div class="sh"><div class="shhead"><h3>Kam dál?</h3><button type="button" class="x" data-close aria-label="Zavřít">×</button></div>
+  <div class="menulist">
+    <a href="#video">Co sledujeme</a>
+    <a href="#potize">Co tě trápí</a>
+    <a href="#prubeh">Průběh</a>
+    <a href="#priprava">Příprava</a>
+    <a href="#cena">Cena</a>
+    <a href="#kdo">Kdo tě povede</a>
+    <a href="#otazky">Otázky</a>
+    <a href="#kontakt">Kontakt</a>
+  </div>
+</div></dialog>
+
 <script>
 (function(){
-  var root=document.documentElement,$=function(i){return document.getElementById(i)};
-  var move=root.classList.contains('js-move');
-  var head=$('hlavicka'),prog=$('progress'),stage=$('stage'),zoom=$('zoom');
-  var caps=$('caps').children,tabs=$('tabs').children,line=$('line');
+  var root=document.documentElement,$=function(i){return document.getElementById(i)},all=function(s){return [].slice.call(document.querySelectorAll(s))};
 
-  /* menu */
-  var burger=$('burger');
-  function menu(open){root.classList.toggle('menu-open',open);burger.setAttribute('aria-expanded',open)}
-  burger.addEventListener('click',function(){menu(!root.classList.contains('menu-open'))});
-  $('menu').addEventListener('click',function(e){if(e.target.closest('a'))menu(false)});
-  addEventListener('keydown',function(e){if(e.key==='Escape')menu(false)});
+  /* bottom sheets */
+  all('[data-open]').forEach(function(b){b.addEventListener('click',function(){
+    var d=$(b.getAttribute('data-open'));if(d.showModal)d.showModal();else d.setAttribute('open','');
+  })});
+  all('dialog').forEach(function(d){
+    var shut=function(){if(d.close)d.close();else d.removeAttribute('open')};
+    d.addEventListener('click',function(e){
+      var a=e.target.closest('a');
+      if(e.target===d||e.target.closest('[data-close]'))shut();
+      else if(a){var id=a.getAttribute('href');if(id.charAt(0)==='#'){e.preventDefault();shut();setTimeout(function(){$(id.slice(1)).scrollIntoView();history.replaceState(null,'',id)},30)}else shut()}
+    });
+  });
 
-  /* what bothers you */
-  var chips=$('chips').children,panels=$('panels').children;
-  [].forEach.call(chips,function(c,i){c.addEventListener('click',function(){
-    [].forEach.call(chips,function(x,j){x.setAttribute('aria-pressed',i===j);panels[j].hidden=i!==j});
-    $('result').setAttribute('data-area',i);
+  /* swipe cards and their tabs */
+  var rail=$('rail'),cards=[].slice.call(rail.children),tabs=[].slice.call($('vtabs').children);
+  function mark(i){tabs.forEach(function(t,j){t.setAttribute('aria-selected',i===j);cards[j].classList.toggle('on',i===j)})}
+  tabs.forEach(function(t,i){t.addEventListener('click',function(){
+    rail.scrollTo({left:cards[i].offsetLeft-(rail.clientWidth-cards[i].offsetWidth)/2-rail.offsetLeft,behavior:'smooth'});mark(i);
+  })});
+  var rt;rail.addEventListener('scroll',function(){clearTimeout(rt);rt=setTimeout(function(){
+    var mid=rail.getBoundingClientRect().left+rail.clientWidth/2,best=0,d=1e9;
+    cards.forEach(function(c,i){var r=c.getBoundingClientRect(),x=Math.abs(r.left+r.width/2-mid);if(x<d){d=x;best=i}});
+    mark(best);
+  },80)},{passive:true});
+
+  /* price switch */
+  var ptabs=[].slice.call($('ptabs').children),bibs=[].slice.call($('bibs').children);
+  ptabs.forEach(function(t,i){t.addEventListener('click',function(){
+    ptabs.forEach(function(x,j){x.setAttribute('aria-selected',i===j);bibs[j].classList.toggle('off',i!==j)});
   })});
 
-  /* price switcher on phones, one open question at a time */
-  var ptabs=$('ptabs').children,prices=$('prices').children;
-  [].forEach.call(ptabs,function(t,i){t.addEventListener('click',function(){
-    [].forEach.call(ptabs,function(x,j){x.setAttribute('aria-selected',i===j);prices[j].classList.toggle('off',i!==j);prices[j].classList.add('in')});
-  })});
-  var qs=document.querySelectorAll('details');
-  [].forEach.call(qs,function(d){d.addEventListener('toggle',function(){if(d.open)[].forEach.call(qs,function(o){if(o!==d)o.open=false})})});
+  /* progress line */
+  var prog=$('progress');
+  function onScroll(){var max=root.scrollHeight-innerHeight;prog.style.transform='scaleX('+(max>0?Math.min(1,scrollY/max):0)+')'}
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
 
-  /* words that light up */
-  var words=[];
-  if(move){var say=$('say');say.innerHTML=say.textContent.split(' ').map(function(w){return '<span class="w">'+w+'</span>'}).join(' ');words=say.children}
-
-  /* video analysis: tap a tab; it also plays by itself until the first tap */
-  var views=[[430,560,1.45],[400,525,1.35],[408,425,1.45],[398,500,1.1],[405,420,1.55]],step=0,timer=0,touched=false;
-  function setStep(n){
-    step=n;stage.setAttribute('data-step',n);
-    for(var i=0;i<5;i++){caps[i].classList.toggle('on',i===n);tabs[i].setAttribute('aria-selected',i===n)}
-    var v=views[n],s=v[2],box=stage.querySelector('.viz'),seen=520*box.clientHeight/(box.clientWidth||1);
-    if(seen<470)v=[400,470,Math.max(.8,Math.min(1.1,seen/300))],s=v[2];
-    zoom.style.transform='translate('+(400-v[0]*s)+'px,'+(510-v[1]*s)+'px) scale('+s+')';
-  }
-  function play(on){
-    clearInterval(timer);stage.classList.toggle('auto',on);
-    if(on){setStep(step);timer=setInterval(function(){setStep((step+1)%5)},4000)}
-  }
-  [].forEach.call(tabs,function(t,i){t.addEventListener('click',function(){touched=true;play(false);setStep(i)})});
-  setStep(0);addEventListener('resize',function(){setStep(step)});
-  if(move){new IntersectionObserver(function(es){if(!touched)play(es[0].isIntersecting)},{threshold:.5}).observe(stage)}
-
-  function clamp(x){return x<0?0:x>1?1:x}
-  var queued=false;
-  function update(){
-    queued=false;
-    var y=scrollY,h=innerHeight,max=root.scrollHeight-h;
-    head.classList.toggle('solid',y>24);
-    var edge=head.offsetHeight+4;
-    head.classList.toggle('dim',[].some.call(document.querySelectorAll('.hero,.story,.take,.end'),function(s){var b=s.getBoundingClientRect();return b.top<=edge&&b.bottom>edge}));
-    prog.style.transform='scaleX('+clamp(y/max)+')';
-    if(move){
-      var sr=$('say').getBoundingClientRect(),p=clamp((h*.9-sr.top)/(sr.height+h*.15)),n=Math.round(p*words.length);
-      for(var i=0;i<words.length;i++)words[i].classList.toggle('lit',i<n);
-      var lr=line.getBoundingClientRect();line.style.setProperty('--fill',clamp((h*.65-lr.top)/lr.height));
-      [].forEach.call(line.children,function(li){li.classList.toggle('lit',li.getBoundingClientRect().top<h*.65)});
-    }
-  }
-  function queue(){if(!queued){queued=true;requestAnimationFrame(update)}}
-  addEventListener('scroll',queue,{passive:true});addEventListener('resize',queue);update();
-
-  if(move){
-    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -6% 0px'});
-    [].forEach.call(document.querySelectorAll('.rise'),function(e){io.observe(e)});
+  if(root.classList.contains('js-move')){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add('in')})},{threshold:.2});
+    all('.s').forEach(function(s){io.observe(s)});
   }
 })();
 </script>
