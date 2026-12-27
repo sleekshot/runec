@@ -25,8 +25,8 @@
 <link rel="preload" as="font" type="font/woff2" href="assets/it-latin.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="assets/it-cz.woff2" crossorigin>
 <style>
-@font-face{font-family:"IT";src:url(assets/it-latin.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0-FF,U+131,U+152-153,U+2000-206F,U+2122,U+2191,U+2193,U+2212}
-@font-face{font-family:"IT";src:url(assets/it-cz.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+10C-10F,U+11A-11B,U+147-148,U+158-159,U+160-161,U+164-165,U+16E-16F,U+17D-17E}
+@font-face{font-family:"IT";src:url(assets/it-latin.woff2) format("woff2");font-weight:100 900;font-display:block;unicode-range:U+0-FF,U+131,U+152-153,U+2000-206F,U+2122,U+2191,U+2193,U+2212}
+@font-face{font-family:"IT";src:url(assets/it-cz.woff2) format("woff2");font-weight:100 900;font-display:block;unicode-range:U+10C-10F,U+11A-11B,U+147-148,U+158-159,U+160-161,U+164-165,U+16E-16F,U+17D-17E}
 :root{--paper:#eeece5;--ink:#11110f;--o:#f3af6a;--gl:#a9dcb4;
   --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
   --sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);
@@ -60,7 +60,6 @@ h3{font-size:1.2rem;letter-spacing:-.012em;font-weight:500}
 .s{--bg:#000;--fg:var(--paper);--mu:#a3a099;--ln:rgba(238,236,229,.26);
   position:relative;min-height:var(--screen);display:flex;flex-direction:column;background:var(--bg);color:var(--fg);
   padding:calc(var(--dock) + clamp(6px,2vh,22px)) var(--pad) calc(clamp(12px,2.4vh,26px) + var(--sab))}
-@supports (height:100dvh){.s{min-height:100dvh}}
 .light{--bg:var(--paper);--fg:var(--ink);--mu:#5b5953;--ln:rgba(17,17,15,.22)}
 .fill{flex:1 0 auto}
 
@@ -69,7 +68,7 @@ h3{font-size:1.2rem;letter-spacing:-.012em;font-weight:500}
 .go::after{content:"→";margin-left:.28em}
 
 /* 1 hero */
-.hero{justify-content:space-between;overflow:hidden}
+.hero{justify-content:space-between;overflow:hidden;background:#000 url(data:image/webp;base64,UklGRugAAABXRUJQVlA4INwAAABQBQCdASoYAB4APtFYpEuoJSOhsAgBABoJYgC/avIDg/x6XIw682SOEqbhVjD2QJ5KV4wA/u//smnOhX0cJC3VoTOJt4lqliEeHSHJSbQEMLr74ZegCxfFdAEfviiwMVuLEjr9Tg/5iXvJNilr89PEs+8ISW0AITF9+/0AqpuqvxV8VA9Cg2rvf9YxTyzpG6TZXUCf9fARIOVbD8QRX1XYykBnhELlJFjg/qKrZONK8h005EXovridtJj+OkCMOwHEVC3xwbFROceAmBwXmFMQmigT1Gt5uR6GAAAA) 50% 40%/cover}
 .bgimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .hero .bgimg{object-position:50% 40%;top:-8%}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,0) 30%,rgba(0,0,0,0) 46%,rgba(0,0,0,.82) 76%,#000 92%)}
@@ -82,7 +81,7 @@ h3{font-size:1.2rem;letter-spacing:-.012em;font-weight:500}
 
 /* 2 why: one big statement */
 .why{justify-content:flex-end;overflow:hidden}
-.why .bgimg{object-position:50% 40%;filter:grayscale(1)}
+.why .bgimg{object-position:50% 40%}
 .why::after{content:"";position:absolute;inset:0;background:linear-gradient(#000 0,rgba(0,0,0,.25) 22%,rgba(0,0,0,.55) 55%,rgba(0,0,0,.9))}
 .why>*:not(picture){position:relative;z-index:1}
 .why h2,.why p{font-size:clamp(1.9rem,min(9.4vw,5.1vh),3.9rem);font-weight:400;letter-spacing:-.028em;line-height:1.06;max-width:17em}
@@ -109,13 +108,13 @@ h3{font-size:1.2rem;letter-spacing:-.012em;font-weight:500}
 .jt{fill:#0d0d0c;stroke:var(--gl);stroke-width:5}
 .gfill{fill:var(--gl)}
 .ofill{fill:var(--o)}
-.js-move .card.on .step{animation:beat 1.8s ease-in-out infinite;animation-delay:calc(var(--i) * .3s)}
+.js-move .look.in .card.on .step{animation:beat 1.8s ease-in-out infinite;animation-delay:calc(var(--i) * .3s)}
 @keyframes beat{0%,100%{fill:#3a3a36}12%{fill:var(--o)}30%{fill:#3a3a36}}
 .step{fill:var(--gl)}
 .js-move .step{fill:#3a3a36}
-.js-move .card.on .lung{animation:breathe 4.8s ease-in-out infinite;transform-origin:150px 122px}
+.js-move .look.in .card.on .lung{animation:breathe 4.8s ease-in-out infinite;transform-origin:150px 122px}
 @keyframes breathe{50%{transform:scale(1.18)}}
-.js-move .card.on .acc.march{stroke-dasharray:10 9;animation:march 1s linear infinite}
+.js-move .look.in .card.on .acc.march{stroke-dasharray:10 9;animation:march 1s linear infinite}
 @keyframes march{to{stroke-dashoffset:-19}}
 
 /* 4 runner types: ruled rows, one path drawing each */
@@ -244,11 +243,6 @@ dialog[open]{animation:sheet .28s cubic-bezier(.2,.8,.2,1)}
 html:not(.js) dialog:not(#menu){display:block;position:static;max-height:none;margin:8px auto;border-radius:18px}
 html:not(.js) .x,html:not(.js) .menubtn,html:not(.js) .seg,html:not(.js) .dots{display:none}
 
-/* phones: each swipe lands on one screen */
-@media (max-width:899px) and (min-height:500px){
-  html{scroll-snap-type:y mandatory}
-  .s{scroll-snap-align:start}
-}
 /* short screens */
 @media (max-width:899px) and (max-height:700px){
   .wordmark img{width:min(52vw,22vh)}
@@ -295,12 +289,6 @@ html:not(.js) .x,html:not(.js) .menubtn,html:not(.js) .seg,html:not(.js) .dots{d
   .ways a{grid-template-columns:76px minmax(0,1fr) auto;gap:8px}
   .ways b{font-size:13px}
 }
-
-/* reveal */
-.js-move .rise{opacity:0;transform:translateY(26px);transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.2,1)}
-.js-move .in .rise{opacity:1;transform:none}
-.js-move .hero .bgimg{animation:settle 3.2s cubic-bezier(.2,.7,.2,1) both}
-@keyframes settle{from{transform:scale(1.14)}}
 
 /* larger screens */
 @media (min-width:900px){
@@ -351,7 +339,7 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserve
 
 <main id="obsah">
 
-<section class="s hero in" id="top" data-t="top">
+<section class="s hero" id="top" data-t="top">
   <img class="bgimg" src="assets/hero-792.webp" srcset="assets/hero-576.webp 576w, assets/hero-792.webp 792w" sizes="(min-width: 900px) 100vw, 130vw" width="792" height="992" alt="Běžec na atletické dráze při západu slunce" fetchpriority="high">
   <div class="wordmark"><img src="assets/logo-light.svg" width="324" height="140" alt="Runec"></div>
   <div>
@@ -363,9 +351,9 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserve
 </section>
 
 <section class="s why" id="proc" data-t="photo">
-  <picture><source media="(min-width: 900px)" srcset="assets/motion-wide.webp"><img class="bgimg" src="assets/motion.webp" width="552" height="720" alt="Běžec v pohybu, černobíle" loading="lazy" decoding="async"></picture>
-  <h2 class="rise">Běháš pravidelně, ale vlastní techniku při tom nevidíš.</h2>
-  <p class="rise">Podíváme se na ni spolu, ze záznamu i naživo. A hned ji začneme ladit.</p>
+  <picture><source media="(min-width: 900px)" srcset="assets/motion-wide.webp"><img class="bgimg" src="assets/motion.webp" width="552" height="720" alt="Běžec v pohybu, černobíle" fetchpriority="low"></picture>
+  <h2>Běháš pravidelně, ale vlastní techniku při tom nevidíš.</h2>
+  <p>Podíváme se na ni spolu, ze záznamu i naživo. A hned ji začneme ladit.</p>
 </section>
 
 <section class="s look" id="potize">
@@ -469,7 +457,7 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserve
     <p class="k">Po diagnostice</p>
     <h2>Domů si neseš víc než video</h2>
   </header>
-  <div class="doc fill rise">
+  <div class="doc fill">
     <div class="docbar"><img src="assets/logo.svg" width="324" height="140" alt=""><span>Tvoje diagnostika</span></div>
     <ul>
       <li><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M3,12l5,5L19,5"/></svg><div><h3>Plán drillů a kompenzačních cviků</h3><p>Cviky pro posílení slabých míst a prevenci zranění.</p></div></li>
@@ -533,7 +521,7 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserve
 </section>
 
 <section class="s person" id="kdo" data-t="photo">
-  <div class="photo"><img src="assets/michaela-660.webp" srcset="assets/michaela-480.webp 480w, assets/michaela-660.webp 660w" sizes="(min-width: 900px) 420px, 100vw" width="660" height="825" alt="Mgr. Michaela Janíčková" loading="lazy" decoding="async"></div>
+  <div class="photo"><img src="assets/michaela-660.webp" srcset="assets/michaela-480.webp 480w, assets/michaela-660.webp 660w" sizes="(min-width: 900px) 420px, 100vw" width="660" height="825" alt="Mgr. Michaela Janíčková" fetchpriority="low"></div>
   <div class="bio">
     <p class="k">Kdo tě povede</p>
     <blockquote>Pohyb bez bolesti a aktivní přístup k léčbě.</blockquote>
@@ -633,14 +621,16 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserve
     ptabs.forEach(function(x,j){x.setAttribute('aria-selected',i===j);bibs[j].classList.toggle('off',i!==j)});
   })});
 
-  /* top bar takes the colour of the screen under it */
-  var bar=document.querySelector('.dock'),secs=all('.s');
-  function theme(){var y=bar.offsetHeight/2,t='dark';secs.forEach(function(x){var r=x.getBoundingClientRect();if(r.top<=y&&r.bottom>y)t=x.getAttribute('data-t')||'dark'});bar.setAttribute('data-t',t)}
-  addEventListener('scroll',theme,{passive:true});addEventListener('resize',theme);theme();
+  /* top bar takes the colour of the screen under it; positions are measured only when the layout changes */
+  var bar=document.querySelector('.dock'),secs=all('.s'),tops=[],half=0,cur='';
+  function theme(){var y=scrollY+half,i=tops.length-1;while(i>0&&tops[i]>y)i--;var t=secs[i].getAttribute('data-t')||'dark';if(t!==cur){cur=t;bar.setAttribute('data-t',t)}}
+  function measure(){half=bar.offsetHeight/2;tops=secs.map(function(x){return x.offsetTop});theme()}
+  addEventListener('scroll',theme,{passive:true});addEventListener('resize',measure);addEventListener('load',measure);measure();
+  if('ResizeObserver' in window)new ResizeObserver(measure).observe($('obsah'));
 
   if(root.classList.contains('js-move')){
-    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add('in')})},{threshold:.2});
-    all('.s').forEach(function(s){io.observe(s)});
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('in',e.isIntersecting)})});
+    io.observe($('potize'));
   }
 })();
 </script>
